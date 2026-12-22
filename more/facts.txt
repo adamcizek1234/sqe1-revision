@@ -1,0 +1,435 @@
+## blp-orgs
+A sole trader's business can't pay its suppliers. Who is personally liable for those debts? = the sole trader / sole trader personally / the owner / owner / themselves | The business has no separate legal personality. | There is no company to hide behind.
+Two partners put in £10,000 and £40,000 with no agreement on profits. In what shares are profits split under s 24 of the Partnership Act 1890? = equally / equal shares / in equal shares | Partnership Act 1890, s 24. | The 1890 Act ignores how much each partner put in.
+Which statute supplies the default rules for a general partnership with no written agreement? = Partnership Act 1890 / the 1890 Act | It fills gaps where there is no partnership agreement. | It is a Victorian statute.
+What is the minimum number of members needed to incorporate a limited liability partnership? = two / 2 / at least two | It must also be registered at Companies House. | One person can form a company, but not this.
+## blp-incorp
+With which public registry is form IN01 filed to incorporate a company? = Companies House / registrar of companies / the registrar of companies | The certificate of incorporation is issued by the Registrar. | It keeps the public register.
+Which document, issued by the Registrar, is conclusive evidence that a company has been incorporated? = certificate of incorporation | It is conclusive evidence of registration. | The Registrar issues it on day one.
+What type of shareholder resolution is needed to amend a company's articles under s 21 of the Companies Act 2006? = special resolution / special / a 75% resolution | Companies Act 2006, s 21. | An ordinary majority isn't enough.
+Ana signs a supply contract for "Newco Ltd" a week before it is incorporated. Who is personally liable under s 51 of the Companies Act 2006? = the person who made it / the promoter / promoter / the person making the contract / the person who signed it | Companies Act 2006, s 51, unless agreed otherwise. | The company did not exist, so someone else must be bound.
+## blp-directors
+To whom does a director owe the general duties in ss 171 to 177 of the Companies Act 2006? = the company / company | Not to individual shareholders. | It isn't the shareholders or the creditors by name.
+What type of shareholder resolution removes a director from office under s 168 of the Companies Act 2006? = ordinary resolution / ordinary | Special notice is also needed. | The notice is special, but the resolution is not.
+What is the minimum number of directors for a private limited company? = one / 1 / at least one | A public company needs two. At least one must be a real person. | It is fewer than a public company needs.
+A director has a personal interest in a contract the company is about to make. To whom must they declare it under s 177 of the Companies Act 2006? = the other directors / other directors / the board / board / board of directors | Companies Act 2006, s 177. | They are the colleagues who will vote on the deal.
+## blp-meetings
+Under article 3 of the Model Articles, who manages the company's business from day to day? = the directors / directors / the board / board of directors / board | Model article 3. | It isn't the shareholders.
+What procedure lets a private company's shareholders pass a resolution without holding a general meeting? = written resolution / a written resolution | It can't be used to remove a director or auditor. | It is done on paper or by email.
+A company has five shareholders. How many must be present for a quorate general meeting under s 318 of the Companies Act 2006? = two / 2 / two members | Companies Act 2006, s 318. One is enough for a single-member company. | You can't have much of a meeting alone.
+Under the Model Articles, who has the casting vote if a board vote is tied? = the chair / chair / chairman / chairperson / the chairman | Model article 13. | It is the person running the meeting.
+## blp-finance
+A company in liquidation has a machine subject to both a fixed and a floating charge. Which charge is paid first from the machine? = fixed / fixed charge / a fixed charge | A floating charge holder ranks behind preferential creditors and the prescribed part. | It attaches to a specific asset from the start.
+Under s 830 of the Companies Act 2006, out of what can a company pay a dividend? = distributable profits / profits available for distribution / profits / sufficient profits | Companies Act 2006, s 830. | It can't come out of capital.
+Under the Model Articles, who must recommend a final dividend before the shareholders declare it? = the directors / directors / the board / board | The shareholders then declare it by ordinary resolution. | One group recommends and another declares.
+Who pays the 0.5% stamp duty when existing private company shares are sold for more than £1,000? = the buyer / buyer / purchaser / the purchaser | 0.5%, rounded up to the nearest £5, if the price is over £1,000. | It is the same side that pays tax on a house purchase.
+## blp-insolvency
+In a liquidation, which office-holder applies for a wrongful trading order under s 214 of the Insolvency Act 1986? = the liquidator / liquidator | An administrator can also apply in an administration. | This person is collecting in the company's assets.
+Which group ranks last when a liquidator distributes an insolvent company's assets? = shareholders / the shareholders / members / the members | They take only what is left after all creditors. | They took the investment risk.
+Who takes over the running of a company when it enters administration? = the administrator / administrator / an administrator | They must be a licensed insolvency practitioner. | The job title is close to the name of the process.
+How long after the bankruptcy order is a bankrupt normally discharged automatically? = one year / 1 year / 12 months / a year | Discharge is then automatic, unless it is suspended. | It is shorter than most people expect.
+## blp-tax
+Which tax does a limited company pay on its trading profits and chargeable gains? = corporation tax | It covers both income profits and chargeable gains. | It isn't income tax.
+Which tax does a sole trader pay on the profits of the business? = income tax | National Insurance is also due. | It is the same tax an employee pays on salary.
+To which body does a registered business account for the VAT it collects? = HMRC / HM Revenue and Customs / His Majesty's Revenue and Customs / the Revenue | Businesses account for it through VAT returns. | It collects most UK taxes.
+An individual sells shares bought for £20,000 for £90,000. Which tax may be due on the gain? = capital gains tax / CGT | An annual exempt amount applies. | It taxes the gain, not the price.
+## dr-adr
+Who makes the binding decision in an arbitration? = the arbitrator / arbitrator / arbitral tribunal / the tribunal / arbitrators | The decision is binding. | This person is privately appointed, not a judge.
+In a mediation, who has the final say on whether the dispute settles? = the parties / parties / the parties themselves | The mediator can't impose a result. | It isn't the mediator.
+Which statute governs an arbitration seated in England and Wales? = Arbitration Act 1996 / the 1996 Act | It was amended by the Arbitration Act 2025. | It dates from the 1990s.
+A party unreasonably refuses to mediate but wins at trial. What type of sanction can the court impose on them? = costs sanctions / a costs sanction / costs penalty / adverse costs / costs order / costs | *Halsey*, and now CPR 44.2. | It hits the party's pocket at the end.
+## dr-prelim
+Which document does a claimant send first under a pre-action protocol, setting out the claim and what they want? = letter of claim / letter before claim / a letter before action / letter before action / claim letter | It sets out the claim and what is wanted. | The claimant writes it.
+From which event does the six-year limitation period run in a claim for breach of a simple contract? = date of breach / breach / the breach / when the contract is breached | Limitation Act 1980, s 5. | It isn't when the loss is suffered.
+A child is injured in an accident aged 10. At what age does the three-year limitation period begin to run? = 18 / eighteen | A child injured at 10 has until 21 for a personal injury claim. | Time waits for adulthood.
+Which assimilated EU regulation decides which country's law governs a contract? = Rome I / assimilated Rome I | It normally respects the parties' choice. Rome II covers non-contractual obligations. | It is named after a city and numbered.
+## dr-start
+Whose act of issuing the claim form formally starts civil proceedings? = the court / court | Proceedings start on the date the court issues it. | It isn't either party.
+Above what value may a non-personal-injury money claim be started in the High Court? = £100000 / over £100000 / more than £100000 / 100000 / £100k | For personal injury it is £50,000 or more. | It is the same figure as the intermediate track limit.
+Which numbered court form starts an ordinary Part 7 claim? = N1 / form N1 | A Part 8 claim uses form N208. | It is the first in the series.
+Under which Part of the CPR should a claim be brought if there is no substantial dispute of fact? = Part 8 / 8 | The usual route is Part 7. | It comes straight after the usual route.
+## dr-respond
+A defendant files no acknowledgment of service or defence in time. What can the claimant request under CPR Part 12? = default judgment / judgment in default | CPR Part 12. | There is no trial.
+Which party applies under CPR Part 13 to set aside a default judgment? = the defendant / defendant | CPR Part 13. A real prospect of defending is usually needed. | This side did not respond in time.
+Which signed declaration must appear at the end of a claim form, particulars or defence? = statement of truth / a statement of truth | It is contempt to sign one without an honest belief. | It confirms honesty.
+Which document must a defendant file before applying under CPR Part 11 to dispute the court's jurisdiction? = acknowledgment of service / acknowledgement of service / an acknowledgment of service | An application under Part 11 must follow within 14 days. | It buys time and doesn't admit the claim.
+## dr-interim
+To which track is a straightforward £5,000 contract claim normally allocated? = small claims track / small claims / the small claims track | It is normally the track for claims up to £10,000. | Costs are rarely recovered on it.
+Which numbered form is used to make an interim application? = N244 / form N244 | It is supported by evidence. | It starts with N2.
+A claimant company looks unable to pay the defendant's costs if it loses. What order can the defendant seek under CPR Part 25? = security for costs | CPR Part 25. | The money is paid in or guaranteed up front.
+Which 2014 case sets the three-stage test for relief from sanctions under CPR 3.9? = Denton / the Denton test / Denton v White | Seriousness, reason, then all the circumstances. | It is a 2014 case with three stages.
+## dr-evidence
+To whom does an expert witness owe their overriding duty under CPR 35.3? = the court / court | CPR 35.3. It overrides any duty to the party paying. | It isn't the party paying.
+Whose permission must a party have under CPR 35.4 before relying on expert evidence? = the court's / the court / court / the judge | CPR 35.4. | It isn't the opponent's.
+Which document does a party serve to give standard disclosure under CPR Part 31? = list of documents / form N265 / N265 / disclosure list | It includes a disclosure statement. | It is exactly what it sounds like.
+Which type of privilege protects a solicitor's confidential advice to a client when no litigation is in prospect? = legal advice privilege / advice privilege | It needs no litigation. | The other kind needs litigation.
+## dr-costs
+Under the general rule in CPR 44.2, which party is ordered to pay the costs of the claim? = the loser / loser / losing party / the losing party / the unsuccessful party | CPR 44.2. The court can order otherwise. | Costs follow the event.
+From whom must a Part 36 offer be kept secret until liability and quantum have been decided? = the trial judge / judge / the judge / trial judge / the court | CPR 36.16. | It could influence the decision.
+Who conducts the examination-in-chief of a witness at trial? = the party who called them / the party calling them / their own side / their own advocate / the party calling the witness | This is examination-in-chief. | It comes before cross-examination.
+Under CPR 32.5, which document normally stands as a witness's evidence-in-chief at a civil trial? = witness statement / the witness statement / the witness's statement / written statement | So oral questions in chief are usually short. | It was exchanged before trial.
+## dr-enforce
+Whose permission does a party normally need to appeal a County Court judge's decision? = the court's / the court / court / the judge / lower court or appeal court | Ask the lower court first, then the appeal court. | You can't appeal as of right.
+Which enforcement order secures a judgment debt against the debtor's house? = charging order / a charging order | The creditor can then seek an order for sale. | It works like a mortgage.
+Which official enforces a writ of control by seizing the debtor's goods? = High Court enforcement officer / enforcement officer / HCEO / an enforcement officer / enforcement agent | They take control of goods. | The common name is a bailiff, but use the High Court title.
+Which order under CPR Part 71 makes a judgment debtor attend court to answer questions about their assets? = order to obtain information / an order to obtain information / information order / oral examination | CPR Part 71. | The debtor is questioned at court.
+## ls-sra
+Which body regulates solicitors and law firms in England and Wales? = the SRA / SRA / Solicitors Regulation Authority | The Law Society is the representative body. | It isn't the Law Society.
+How many Principles are there in the SRA Standards and Regulations? = seven / 7 | They apply to everyone the SRA regulates. | It is more than six and fewer than eight.
+A solicitor's duty to act in the client's best interests clashes with upholding public trust in the profession. Which interest takes priority? = the wider public interest / public interest / the one that best serves the public interest / the one serving the public interest | For example, public confidence in a trustworthy profession. | It isn't the client's interest.
+Which independent tribunal can strike a solicitor off the roll? = Solicitors Disciplinary Tribunal / SDT / the SDT | The SRA can't do so itself. | It is independent of the SRA.
+## ls-conduct
+For how long does a solicitor's duty of confidentiality continue after the client dies? = forever / it continues / indefinitely / it never ends / it does not end | It passes to the personal representatives. | Death doesn't end it.
+Whose consent allows a solicitor to disclose confidential information when no law requires or permits it? = the client / client | Otherwise the law must require or allow it. | The information belongs to this person.
+A solicitor would personally profit if the client's purchase went ahead. What must the solicitor do about acting under paragraph 6.1 of the Code? = refuse to act / not act / stop acting / decline to act / cease to act | There are no exceptions. | Consent doesn't cure it.
+A client admits lying in a witness statement and refuses to correct it. What must the solicitor do about the retainer? = stop acting / cease to act / refuse to act / withdraw / not act | The reason stays confidential. | They can't correct it without consent, so one choice is left.
+## ls-insurance
+Which body investigates a client's complaint about a solicitor's poor service, such as delay? = Legal Ombudsman / the Legal Ombudsman / LeO | The SRA deals with misconduct. | It isn't the SRA.
+Which statute bans a law firm from discriminating against its clients and employees? = Equality Act 2010 / the Equality Act / Equality Act | It covers nine protected characteristics. | It dates from 2010.
+How many protected characteristics are listed in the Equality Act 2010? = nine / 9 | They include age, disability, race and sex. | It is just under ten.
+Which compulsory insurance pays when a client successfully sues a firm for negligence? = professional indemnity insurance / PII / indemnity insurance / PI insurance | The SRA sets minimum terms. | It is a type of insurance.
+## ls-aml
+To whom in the firm must a trainee report a suspicion that a client is laundering money? = the MLRO / MLRO / nominated officer / the nominated officer / money laundering reporting officer | The report should be made as soon as practicable. | They are inside the firm.
+Which national agency receives a law firm's suspicious activity report? = National Crime Agency / NCA / the NCA | They are known as SARs. | It isn't the police or the SRA.
+What is the second stage of money laundering, when money is moved through many transactions to hide its source? = layering | It hides the trail through many transactions. | Think of a cake.
+Which statute contains the three principal money laundering offences in ss 327 to 329? = Proceeds of Crime Act 2002 / POCA / POCA 2002 / Proceeds of Crime Act | Sections 327 to 329. | Its short form is four letters.
+## ls-fsma
+Which statute makes it an offence to carry on a regulated financial activity without authorisation? = Financial Services and Markets Act 2000 / FSMA / FSMA 2000 | Section 19 contains the general prohibition. | It has four initials and dates from 2000.
+Which body authorises a firm to give clients advice on specific shares? = FCA / the FCA / Financial Conduct Authority | Most law firms rely on an exemption instead. | It isn't the SRA.
+What is the maximum prison sentence for breaching the general prohibition in s 19 of FSMA? = two years / 2 years / 2 | Section 23. Agreements made in breach can also be unenforceable. | It is more than one year and less than three.
+Which Part of FSMA lets a law firm carry on regulated activities that are incidental to its legal work? = Part 20 / Part XX / 20 / XX | The firm must account to the client for any commission. | In Roman numerals it is two letters the same.
+## ls-funding
+Which funding agreement charges no fee if the client loses and normal fees plus an uplift if they win? = conditional fee agreement / CFA / a conditional fee agreement | It must be in writing. | It is shortened to three letters.
+A client wins a personal injury case run on a CFA signed in 2026. Who pays the success fee? = the client / client / the winning client | It has not normally been recoverable from the loser since April 2013. | It isn't the losing side.
+Which agency administers civil and criminal legal aid in England and Wales? = Legal Aid Agency / LAA / the Legal Aid Agency | It is part of the Ministry of Justice. | The answer is in the name.
+What is legal expenses cover called when it was already in place, for example under a home policy, before the dispute? = before the event insurance / BTE / BTE insurance / before the event | It often comes with home or car insurance. | The other type is called ATE.
+## con-formation
+A customer takes a bottle from a shop shelf to the till. Who makes the contractual offer? = the customer / customer / the buyer / buyer / the shopper | *Pharmaceutical Society v Boots*. | The display is only an invitation to treat.
+Under the postal rule in *Adams v Lindsell*, at what moment is a letter of acceptance effective? = when posted / on posting / when it is posted / at posting | *Adams v Lindsell*, unless the offer excludes the rule. | It isn't when it arrives.
+An offeror posts a letter withdrawing the offer. At what moment does the revocation take effect? = when received / on receipt / when it reaches the offeree / when communicated / on communication | The postal rule doesn't apply to revocation. | The other side must know about it.
+Ali's garden is painted, and afterwards he promises to pay £200 for the work. What name is given to this kind of invalid consideration? = past consideration / past / consideration is past | *Roscorla v Thomas*, with an exception for services done at the promisor's request. | The work came before the promise.
+## con-parties
+Which statute lets a person who isn't a party enforce a contract term that purports to benefit them? = Contracts (Rights of Third Parties) Act 1999 / the 1999 Act / Contracts Rights of Third Parties Act | The parties can exclude it. | It dates from 1999.
+An agent signs a contract within the authority they were actually given. Who is bound to the other side? = the principal / principal | The agent normally drops out. | It isn't the agent.
+A builder wants a new company to take over both its rights and its duties under a contract. What is needed, as assignment won't move the duties? = novation / a novation | All the parties must agree. | A new contract replaces the old.
+A company lets a manager appear to have power to buy stock, though they have none. What type of authority binds the company? = apparent authority / ostensible authority / apparent / ostensible | It must come from the principal, not the agent. | It is about how things look.
+## con-terms
+Which statute implies terms about quality into a sale of goods between two businesses? = Sale of Goods Act 1979 / the 1979 Act / SGA 1979 / Sale of Goods Act | Consumer sales come under the Consumer Rights Act 2015. | It dates from 1979.
+Under s 14(2) of the Sale of Goods Act 1979, what quality must goods sold in the course of a business have? = satisfactory quality / satisfactory | Sale of Goods Act 1979, s 14. | It used to be called merchantable.
+What standard must a business supplier of services meet under s 13 of the Supply of Goods and Services Act 1982? = reasonable care and skill / reasonable skill and care / reasonable care | Supply of Goods and Services Act 1982, s 13. | It asks for effort, not a guaranteed result.
+Which rule stops a party using earlier emails to contradict a complete written contract? = parol evidence rule / the parol evidence rule / parol evidence | It has many exceptions. | The first word comes from the French for speech.
+## con-exclusion
+Under s 2(1) of UCTA 1977, liability for which two types of harm caused by negligence can a business never exclude? = death and personal injury / death or personal injury / personal injury and death / death and injury | The Consumer Rights Act 2015, s 65, has the same rule for consumers. | They are harms to people, not property.
+By what point must reasonable notice of an exclusion clause be given for it to be incorporated? = before or at the time of contracting / before the contract is made / before or when the contract is made / before contract / at or before contracting | *Olley v Marlborough Court*. | A notice inside the hotel bedroom was too late.
+Which test under s 11 of UCTA 1977 decides if a business can exclude liability for negligent damage to property? = reasonableness / the reasonableness test / reasonableness test / UCTA reasonableness | UCTA 1977, ss 2(2) and 11. | UCTA uses one main test.
+In *L'Estrange v Graucob*, what act by the buyer bound her to terms she hadn't read? = their signature / signature / signing / signing the contract / signing it | *L'Estrange v Graucob*. | They put pen to paper.
+## con-vitiating
+What is the status of a contract induced by an actionable misrepresentation: void, voidable or unenforceable? = voidable / it is voidable / makes it voidable | The innocent party may rescind it. | It isn't void.
+Both parties contract for a painting that, unknown to them, had already been destroyed. What is the contract's status? = void / it is void / the contract is void | The contract never existed in law. | It is stronger than voidable.
+Under s 2(1) of the Misrepresentation Act 1967, who must prove there were reasonable grounds to believe the statement? = the person who made the statement / the representor / the maker of the statement / representor / the defendant / the statement maker | They need reasonable grounds for the belief. | The burden is reversed.
+Name one of the four bars to rescinding a contract for misrepresentation. = affirmation / lapse of time / delay / third party rights / restitution impossible / impossibility of restitution / a third party buyer | The bars are affirmation, lapse of time, third party rights and impossibility of restitution. | Think what happens if they carry on or wait too long.
+## con-ending
+After a repudiatory breach, the innocent party chooses to keep the contract alive. What is this choice called? = affirmation / affirming / affirming the contract / to affirm | The other choice is to accept the breach and terminate. | It is the opposite of terminating.
+Which statute lets a party recover money paid before a contract was frustrated? = Law Reform (Frustrated Contracts) Act 1943 / the 1943 Act / Frustrated Contracts Act / Frustrated Contracts Act 1943 | Money paid is recoverable, less expenses if the court thinks it just. | It dates from the Second World War.
+Which case held that work becoming slower and more expensive did not frustrate a building contract? = Davis Contractors v Fareham / Davis Contractors / Davis Contractors v Fareham UDC / Davis v Fareham | Hardship isn't enough: the obligation must be radically different. | It involved 78 council houses.
+What happens to both parties' future obligations at the moment a contract is frustrated? = they end / they are discharged / discharged / ended automatically / they stop / both parties are released | It happens automatically. | Neither party has to choose.
+## con-remedies
+Which party must prove the loss when claiming damages for breach of contract? = the claimant / claimant | On the balance of probabilities. | It is the person asking for damages.
+Which 1854 case about a mill's broken crankshaft sets the two limbs of remoteness? = Hadley v Baxendale / Hadley | It involved a broken mill shaft. | It is a Victorian case about a mill.
+A buyer accepts goods and simply doesn't pay the £8,000 price. What type of claim avoids having to prove loss? = debt / debt claim / debt action / action for an agreed sum / a debt claim / action for the price | There is no need to prove loss or mitigate. | It isn't damages.
+On what ground is a clause fixing the sum payable on breach unenforceable under *Cavendish v Makdessi*? = when it is a penalty / penalty / if it is a penalty / if it's a penalty | *Cavendish Square v Makdessi*. | It is out of all proportion to a legitimate interest.
+## tort-duty
+Which party must prove duty, breach and damage in a negligence claim? = the claimant / claimant | On the balance of probabilities. | It is the injured side.
+Under *Nettleship v Weston*, to what standard of driving is a learner driver held? = reasonably competent driver / a reasonably competent driver / that of a qualified driver / a competent driver / an ordinary competent driver / the reasonable driver | *Nettleship v Weston*. | There is no allowance for inexperience.
+What is the legal word for a failure to act, as in *Smith v Littlewoods*, for which there is normally no duty of care? = omission / an omission / omissions / pure omission | Exceptions include control and assumption of responsibility. | It is the opposite of a positive act.
+Which 1932 case about a snail in a ginger beer bottle set out the neighbour principle? = Donoghue v Stevenson / Donoghue | It was decided in 1932. | There was a snail in the bottle.
+## tort-cause
+Which test did *Barnett v Chelsea and Kensington* apply to factual causation? = but for / but for test / the but for test | *Barnett v Chelsea and Kensington*. | It is two short words.
+Which test did *Fairchild* apply where mesothelioma could have come from any of several employers? = material increase in risk / materially increased the risk / material increase in the risk | *Fairchild*. | The defendant raised the chance of harm.
+Which 1961 case about an oil spill in Sydney set the remoteness test in negligence? = The Wagon Mound / Wagon Mound / Wagon Mound No 1 | The type of damage must be reasonably foreseeable. | It is the name of a ship.
+In *Hughes v Lord Advocate*, what had to be foreseeable: the exact way the accident happened, or the type of harm? = type of harm / the type of harm / the type / kind of harm / the kind of harm / kind of damage / type of damage | An unexpected explosion still caused a foreseeable burn. | The precise chain of events didn't matter.
+## tort-loss
+Which 1964 case about a bank reference allowed recovery for a negligent statement causing economic loss? = Hedley Byrne v Heller / Hedley Byrne | It needs an assumption of responsibility and reasonable reliance. | It involved a bank reference.
+What must a claimant suffer, beyond grief or distress, to claim for psychiatric harm? = recognised psychiatric illness / a recognised psychiatric illness / recognised psychiatric injury / psychiatric illness / recognised psychiatric condition / medically recognised psychiatric illness | PTSD is an example. | A doctor could diagnose it.
+Which case, arising from the Hillsborough disaster, sets the controls for secondary victims? = Alcock / Alcock v Chief Constable of South Yorkshire / Alcock v Chief Constable of South Yorkshire Police | It arose from the Hillsborough disaster. | The case name starts with A.
+Into which category of loss did *Murphy v Brentwood* put the cost of repairing a defective house? = pure economic loss / economic loss | It is not recoverable in negligence. | No person or other property was damaged.
+## tort-employers
+A delivery driver negligently hits a cyclist while working. Who else, besides the driver, is liable to the cyclist? = the employer / employer / both / employer and employee | The employee remains liable too. | It is the party with insurance.
+A firm hires a self-employed electrician, who injures a visitor. What is the name for this type of worker, for whom the firm isn't normally vicariously liable? = independent contractor / an independent contractor / contractor / self-employed contractor | The first stage asks if the relationship is akin to employment. | They are in business on their own account.
+An employer asks an outside firm to inspect its machines, and an employee is hurt by a missed fault. What type of duty keeps the employer liable? = non-delegable duty / non-delegable / a non-delegable duty / personal duty / non delegable | *Wilsons & Clyde Coal v English*. | The task can be passed on, but not the responsibility.
+What type of liability is vicarious liability, given that the employer needn't be at fault? = strict liability / strict / no fault liability / secondary liability | The employee must still have committed a tort. | It is the opposite of fault-based.
+## tort-defences
+What effect does a claimant's contributory negligence have on their award under the 1945 Act? = reduces them / reduces damages / they are reduced / reduced / a reduction | Law Reform (Contributory Negligence) Act 1945. | It is only a partial defence.
+Which defence defeats the claim completely where the claimant freely accepted a known risk? = consent / volenti / volenti non fit injuria | Contributory negligence only reduces damages. | It is often known by its Latin name.
+What is the Latin name of the defence considered in *Patel v Mirza*, based on the claimant's own illegal conduct? = ex turpi causa / ex turpi causa non oritur actio | *Patel v Mirza* sets the modern approach. | It starts with ex.
+Which defence does s 149 of the Road Traffic Act 1988 stop a driver using against an injured passenger? = volenti / consent / volenti non fit injuria | Road Traffic Act 1988, s 149. | Getting into a car isn't agreeing to be hurt.
+## tort-occupiers
+Which statute sets the duty an occupier owes to a customer invited into a shop? = Occupiers' Liability Act 1957 / the 1957 Act / OLA 1957 | The 1984 Act covers trespassers. | It is the earlier of the two Acts.
+What must a person have over premises to be an occupier under *Wheat v Lacon*? = control / control of the premises / sufficient control / control over the premises | *Wheat v Lacon*. | It isn't ownership.
+What type of liability does the Consumer Protection Act 1987 impose on a producer: fault-based or strict? = strict / strict liability | The claimant needn't prove negligence. | The claimant proves the defect, not carelessness.
+A trespasser falls through a rotten floor, breaking an arm and a phone. Which loss can't be claimed under the Occupiers' Liability Act 1984? = phone / the phone / property damage / damage to the phone / broken phone / damage to property | The 1984 Act covers personal injury only. | The Act protects the person, not their belongings.
+## tort-nuisance
+Under *Hunter v Canary Wharf*, what must a claimant have in the affected land to sue in private nuisance? = someone with an interest in the land / person with an interest in land / someone with a legal interest / an owner or tenant / owner or tenant / landowner / a person with exclusive possession | *Hunter v Canary Wharf*. | A lodger or a guest can't.
+Which argument did *Miller v Jackson* reject as a defence, where a buyer moved next to a cricket ground? = coming to the nuisance / claimant came to the nuisance / came to the nuisance / moving to the nuisance / the claimant came to the nuisance | New neighbours can still complain. | It is about who arrived first.
+Which court order makes a neighbour stop an ongoing noise nuisance? = injunction / an injunction | Damages can be given instead. | It tells the defendant to stop.
+Which type of loss did *Transco v Stockport* say can't be claimed under *Rylands v Fletcher*, because the tort protects land? = personal injury / injury to the person / death and personal injury / personal injuries / death or personal injury | It is a branch of private nuisance. | It isn't harm to land or goods.
+## sys-courts
+Which court is the final court of appeal for civil cases from England and Wales? = Supreme Court / the Supreme Court / UK Supreme Court | It replaced the House of Lords in 2009. | It sits in Parliament Square.
+Which domestic court's decisions always bind the Court of Appeal (Civil Division)? = Supreme Court / the Supreme Court | The Court of Appeal is also normally bound by itself. | Look one level up.
+Which court hears jury trials but doesn't create binding precedent? = Crown Court / the Crown Court | County Court and magistrates' court decisions don't bind other courts either. | Serious criminal cases are tried there.
+In which specialist court of the King's Bench Division is a judicial review claim normally issued? = Administrative Court / the Administrative Court / High Court / the High Court | It is part of the King's Bench Division. | It specialises in claims against public bodies.
+## sys-statutes
+Which rule of interpretation did the court apply in *Fisher v Bell*, giving "offer for sale" its ordinary legal meaning? = the literal rule / literal rule / literal | It applies even if the result is harsh. | It takes words at face value.
+Which rule of interpretation, from *Heydon's Case*, asks what problem the Act was meant to fix? = mischief rule / the mischief rule / mischief | *Heydon's Case*. | It is an old word for trouble.
+Which 1993 case lets courts consult Hansard where legislation is ambiguous? = Pepper v Hart / Pepper | Only if the Act is ambiguous and a minister's statement is clear. | It sounds like a seasoning.
+Which Acts of 1911 and 1949 let a Bill become law without the Lords' consent? = Parliament Acts / the Parliament Acts / Parliament Acts 1911 and 1949 / Parliament Act | They date from 1911 and 1949. | They are named after the whole institution.
+## sys-wales
+What is the title of the head of the Welsh Government? = First Minister / the First Minister / First Minister of Wales | They are nominated by the Senedd. | It isn't called Prime Minister.
+Since 2020, what have primary laws passed by the Welsh Parliament been called? = Acts of Senedd Cymru / Acts of the Senedd / Acts / Senedd Acts | Before 2020 they were Acts of the Assembly. | They start as Bills.
+Which statute, amended in 2017, sets out what the Senedd can legislate on? = Government of Wales Act 2006 / the 2006 Act / Government of Wales Act | It was amended by the Wales Act 2017. | It dates from 2006.
+Which body collects Land Transaction Tax on a house bought in Cardiff? = Welsh Revenue Authority / the Welsh Revenue Authority / WRA | It isn't HMRC. | Wales has its own tax body.
+## sys-state
+Who formally appoints the Prime Minister under the royal prerogative? = the monarch / the King / monarch / King / the Crown / the sovereign | By convention, the person best able to command the Commons' confidence. | It is a prerogative power.
+Which 1984 House of Lords case about a trade union ban confirmed that use of the prerogative can be reviewed? = GCHQ / the GCHQ case / Council of Civil Service Unions v Minister for the Civil Service / CCSU | *Miller (No 2)* later applied this to prorogation. | It involved an intelligence centre.
+Which convention makes a minister answer to Parliament for their own department's failings? = individual ministerial responsibility / individual responsibility / ministerial responsibility / individual ministerial accountability | Collective responsibility binds the whole Cabinet to its decisions. | It is the opposite of collective.
+Which 17th-century statute protects freedom of speech in Parliament in its Article 9? = Bill of Rights 1689 / the Bill of Rights / Bill of Rights / Bill of Rights 1688 | Courts can't question what is said in parliamentary proceedings. | It is from the 17th century.
+## sys-review
+What must a judicial review claimant get from the court before the claim can go to a full hearing? = permission / the court's permission / leave | The claim is filtered first. | It is a filter stage.
+Name one of the three grounds of judicial review Lord Diplock listed in the *GCHQ* case. = illegality / irrationality / procedural impropriety / unreasonableness / procedural unfairness | Lord Diplock in the *GCHQ* case. | Each begins with I or P.
+A court finds a council's licensing decision unlawful and quashes it. Who normally takes the decision again? = the council / council / the public body / the original decision-maker / the decision maker / public body / original decision maker | Review is about how the decision was made, not its merits. | The court doesn't normally step in.
+A claimant has a statutory right of appeal available. What must they normally do with it before seeking judicial review? = use it / use that remedy / exhaust it / exhaust the alternative remedy / exhaust other remedies / use the other remedy | Judicial review is a last resort. | Judicial review comes last.
+## sys-rights
+Under s 6 of the Human Rights Act 1998, which type of body acts unlawfully if it breaches a Convention right? = public authorities / a public authority / public authority | Section 6. | A private neighbour can't be.
+After a declaration of incompatibility, which body decides whether to change the statute? = Parliament / the UK Parliament / UK Parliament | The statute stays valid and in force. | It has sovereignty.
+What status must a claimant have to sue under s 7 of the Human Rights Act 1998? = a victim / victim / the victim / victims | A pressure group normally can't. | It is narrower than sufficient interest.
+Which court in Strasbourg rules on breaches of the European Convention on Human Rights? = European Court of Human Rights / ECtHR / the European Court of Human Rights / ECHR | The EU's court sits in Luxembourg. | It isn't an EU court.
+## sys-order
+Who must receive advance written notice of a protest march under s 11 of the Public Order Act 1986? = the police / police | Public Order Act 1986, s 11. | They would manage the traffic.
+Whose consent does a district council outside London need to ban processions under s 13 of the Public Order Act 1986? = Home Secretary / the Home Secretary / Secretary of State / the Secretary of State | The council makes the order after the chief officer applies. | It is a Cabinet minister.
+Which numbered article of the Convention protects freedom of assembly and association? = 11 / Article 11 | It is a qualified right. | It comes just after free expression.
+For which type of protest does the Public Order Act 1986 require advance notice: a march or a static assembly? = march / a march / procession / a procession / public procession / marches | Conditions can still be put on a static assembly under s 14. | It is the one that moves.
+## sys-eu
+Which 2023 statute ended the supremacy of EU law in the UK and renamed retained EU law? = Retained EU Law (Revocation and Reform) Act 2023 / REUL Act / Retained EU Law Act / REUL Act 2023 / Retained EU Law Act 2023 | It took effect at the end of 2023. | It dates from 2023.
+In which part of the UK do some new EU rules on goods still apply under the Windsor Framework? = Northern Ireland / N Ireland / NI | It avoids a hard border on the island of Ireland. | It shares a land border with the EU.
+Which 2018 statute repealed the European Communities Act 1972? = European Union (Withdrawal) Act 2018 / EUWA / EUWA 2018 / Withdrawal Act 2018 / the 2018 Act / European Union Withdrawal Act | It repealed the 1972 Act. | It dates from 2018.
+Since 2021, what may UK courts do with a new decision of the EU's Court of Justice, as they aren't bound by it? = have regard to it / have regard / may have regard to it / take it into account / consider it / regard | European Union (Withdrawal) Act 2018, s 6. | They can look at it without following it.
+## wills-valid
+At what age can a person make a valid will, if they have no privileged status? = 18 / eighteen | There is an exception for privileged wills. | It is the age of majority.
+A will leaves £5,000 to Tom, who signed it as a witness. What happens to Tom's gift under s 15 of the Wills Act 1837? = it fails / fails / void / it is void / they lose it | Wills Act 1837, s 15. The will itself stays valid. | The will survives but the witness loses out.
+Priya makes a will, then marries without having planned to when she signed it. What effect does the marriage have on the will under s 18 of the Wills Act 1837? = it is revoked / revoked / the will is revoked | Unless made in expectation of that marriage. Repeal has been recommended, so check the current law. | An old will doesn't survive the wedding.
+A will leaves everything to a wife, and the couple then divorce. How does s 18A of the Wills Act 1837 treat her? = as if they had died / as having died / as if dead / as dead / treated as dead / they are treated as having died | Their gifts and appointment as executor fail. | It is as though they weren't there any more.
+## wills-gifts
+Raj dies intestate, leaving a husband, two parents and no children. Who inherits his estate? = the spouse / spouse / surviving spouse / the surviving spouse / their spouse / civil partner | They take the whole estate. | Parents get nothing.
+Two people live together for 20 years without marrying, and one dies intestate. What does the survivor receive under the intestacy rules? = none / no right / nothing / no rights | They may claim under the 1975 Act. | Length of the relationship doesn't matter.
+Who takes the estate of an intestate person who has no spouse and no relatives within the statutory classes? = the Crown / Crown / the state | This is known as *bona vacantia*. | It is the last in line.
+A couple own their home as beneficial joint tenants, and one leaves "my share" to a friend by will. How does the share actually pass? = by survivorship / survivorship / to the surviving joint tenant / to the survivor | It passes outside the will. | The will can't control it.
+## wills-grant
+What grant does an executor named in a valid will apply for? = grant of probate / probate / a grant of probate | An administrator gets letters of administration. | It proves the will.
+What grant does the next of kin apply for when there is no will? = letters of administration / a grant of letters of administration / simple administration | The next of kin apply in a set order. | The person who gets it is an administrator.
+Which tax must be paid, or arranged by instalments, before the grant is issued on a taxable estate? = Inheritance Tax / IHT / any inheritance tax due | Tax on land can be paid in instalments. | HMRC comes first.
+Which signed declaration replaced the executor's sworn oath in 2018? = statement of truth / a statement of truth | It replaced the sworn oath in 2018. | Court documents use the same thing.
+## wills-admin
+Whose job is it to pay the deceased's debts before distributing the estate? = personal representatives / the personal representatives / PRs / the PRs / executors / the executors / administrators | They pay them out of the estate. | They must do this before paying beneficiaries.
+In an insolvent estate, which expenses rank first after secured debts? = funeral expenses / funeral and testamentary expenses / reasonable funeral expenses / funeral costs | Then testamentary expenses, then the bankruptcy order. | It starts with the send-off.
+Which document do residuary beneficiaries approve and sign at the end of the administration? = estate accounts / the estate accounts / a receipt / receipt / receipt and discharge / the accounts | It protects the personal representatives. | It is the financial summary of the administration.
+Which 1975 statute lets a dependant left out of a will claim reasonable financial provision? = Inheritance (Provision for Family and Dependants) Act 1975 / the 1975 Act / Inheritance Act 1975 / 1975 Act | The estate must be of someone domiciled in England and Wales. | It dates from 1975.
+## wills-iht
+At what rate is Inheritance Tax charged on a death estate above the nil-rate band, with no gift to charity? = 40% / 40 / 40 percent | It applies above the available nil-rate band. | It is the same as higher-rate income tax.
+How much is the standard nil-rate band for Inheritance Tax, before any residence nil-rate band? = £325000 / 325000 / £325k / 325k | An unused part can pass to a surviving spouse. | It is a little under a third of a million.
+A testator leaves £2 million to one relative, a long-term UK resident, and no Inheritance Tax is due. Which relative is it? = spouse / spouses / spouse or civil partner / a spouse / civil partner / husband or wife | There is a limit if the recipient isn't a long-term UK resident. | They are married or registered.
+How much can a person give away each tax year under the annual exemption from Inheritance Tax? = £3000 / 3000 / £3k | One unused year can be carried forward. | It hasn't changed since 1981.
+## sa-client
+A client pays £1,000 on account of costs before any bill is sent. Into which account must it go? = client account / into client account / a client account / the client account | It must be paid in promptly. | It isn't the business account.
+A client sends £600 for a barrister's fee that hasn't been paid or billed yet. Whose money is it under the Accounts Rules? = client money / the client's / client's / the client / client | It is money for an unpaid disbursement. | The firm hasn't earned it.
+Which rule of the SRA Accounts Rules requires client money to be kept separate from the firm's own money? = 4.1 / rule 4.1 / 4 / rule 4 | Mixed receipts must be allocated promptly to the right account. | It comes after the rules on what client money is and where it goes.
+A client pays the firm's delivered bill by bank transfer. Into which account should the money go? = business account / the business account / office account / firm's account | It now belongs to the firm. | It is the firm's own bank account.
+## sa-entries
+How many ledger entries does double-entry bookkeeping need for each transaction? = two / 2 | One debit and one credit. | It is in the name double entry.
+On which side of the cash book, debit or credit, is a receipt of money recorded? = debit / the debit side / debit side / DR | The client ledger is credited. | It is the opposite of the client ledger.
+The firm delivers a bill for £500 plus VAT. Which ledger is debited with those sums? = client ledger / the client ledger / client ledger business section / business section of the client ledger / the client's ledger | In the business section, for costs and VAT. | The client now owes the firm.
+What rate of VAT does a registered firm charge a UK client on its professional fees? = 20% / 20 / 20 percent | It is the standard rate. | It is one fifth.
+## sa-control
+Under the SRA Accounts Rules, who must correct a breach promptly once it is discovered? = the firm / firm / the person who discovers it / whoever discovers it | It must be done promptly on discovery. | It isn't left to the accountant.
+£200 was wrongly paid out of client account for another client. Whose money must be used to replace it? = the firm's / the firm's own money / firm's money / business money / the firm / office money / the partners | It goes in immediately. | Other clients can't be asked to pay.
+What kind of independent professional must prepare the report on a firm's client account each year? = an independent accountant / accountant / an accountant / the accountant / reporting accountant | It is sent to the SRA only if qualified. | It isn't the firm's own cashier.
+Under rule 8.3, whose sign-off does the five-weekly client account reconciliation need? = the COFA / COFA / COFA or a manager / a manager / a manager or the COFA | SRA Accounts Rules, rule 8.3. | They are responsible for finance and administration.
+## land-nature
+Name one of the two estates that can exist at law under s 1 of the Law of Property Act 1925. = freehold / leasehold / fee simple absolute in possession / term of years absolute / fee simple / term of years | Law of Property Act 1925, s 1. | One lasts indefinitely and one for a fixed time.
+Which formal document does s 52 of the Law of Property Act 1925 require to transfer a freehold? = deed / a deed | Law of Property Act 1925, s 52. | It must be witnessed.
+Under s 2 of the 1989 Act, who must sign a contract for the sale of land? = both parties / both / buyer and seller / seller and buyer / the buyer and the seller | Law of Property (Miscellaneous Provisions) Act 1989, s 2. | One signature isn't enough.
+Which two factors from *Holland v Hodgson* decide whether an item is a fixture or a chattel? = degree and purpose of annexation / degree and purpose / purpose and degree of annexation / purpose and degree / how it is attached and why | Purpose is now the more important. | How firmly, and why?
+## land-reg
+Which government body keeps the register of title for England and Wales? = HM Land Registry / Land Registry / the Land Registry / HMLR | It covers England and Wales. | The name says what it does.
+Which of the three parts of a registered title names the registered owner? = proprietorship register / the proprietorship register / proprietorship / B register | The property register describes the land. | It comes from the word for owner.
+In which of the three parts of a registered title does a restrictive covenant appear? = charges register / the charges register / charges / C register | They are entered as a notice. | It also shows mortgages.
+The land is unregistered. What must be registered against the owner's name to protect a restrictive covenant made after 1925? = land charge / as a land charge / Class D(ii) land charge / D(ii) land charge / by a land charge | It is registered against the owner's name. | It goes on a different register, held against names.
+## land-coown
+In what form must two co-owners hold the legal title to land under the Law of Property Act 1925? = as joint tenants / joint tenants / joint tenancy / a joint tenancy | A legal tenancy in common can't exist. | There is only one option.
+Two businesses buy an office, paying 70% and 30%, with no declaration about shares. What form of beneficial co-ownership is presumed? = tenancy in common / tenants in common / a tenancy in common | This is for commercial property. A jointly bought home starts as a joint tenancy. | Each has a separate share.
+A beneficial joint tenant leaves their share of the house to a friend by will without severing first. Which rule defeats the gift? = survivorship / right of survivorship / the right of survivorship / jus accrescendi | The interest passes at death, before the will can take effect. | The other owner takes it automatically.
+Under which statute does a co-owner apply for an order for sale of the home? = Trusts of Land and Appointment of Trustees Act 1996 / TOLATA / TLATA / TOLATA 1996 / the 1996 Act | Section 14, with the factors in section 15. | Its short form begins with TOL.
+## land-easement
+What is the plot that enjoys the benefit of a right of way called? = dominant land / dominant tenement / the dominant land / dominant / the dominant tenement | The burdened land is servient. | It is the opposite of servient.
+Which formal document is needed to grant an express legal easement? = by deed / deed / a deed | It must also be registered if the land is registered. | It needs the usual formal document.
+A person owns two plots and uses a track over one to reach the other. What is this use called before the land is divided? = quasi-easement / a quasi-easement / quasi easement | It can become an easement under *Wheeldon v Burrows* when the benefiting plot is sold. | It is almost an easement, but no one can have one over their own land.
+A plot is sold with no legal way in at all. Which type of implied easement does the buyer claim? = necessity / easement of necessity / an easement of necessity | It fails if there is any other legal way in. | There is no other way in.
+## land-covenant
+A buyer covenants to repair a fence and later sells the freehold. Under *Rhone v Stephens*, what happens to the burden at common law? = stays with the original owner / it does not run / does not run / doesn't pass / it does not pass / stays with the original covenantor | *Rhone v Stephens*. | The buyer isn't directly bound.
+Which 1848 case about Leicester Square lets the burden of a restrictive covenant bind a later buyer in equity? = Tulk v Moxhay / Tulk | It concerned Leicester Square. | The case is about a London square.
+A seller stays liable on a covenant to maintain a wall. What type of covenant should they take from the buyer for protection? = indemnity covenant / an indemnity covenant / an indemnity / indemnity | The buyer promises to cover the seller's loss. | The buyer promises to repay any loss.
+Which principle makes an owner who uses a shared estate road pay towards its upkeep, even though the covenant is positive? = mutual benefit and burden / benefit and burden / Halsall v Brizell / the doctrine of mutual benefit and burden | *Halsall v Brizell*. | You can't use the road and refuse to pay for it.
+## land-mortgage
+Who is the mortgagor in a mortgage: the borrower or the lender? = the borrower / borrower | The lender is the mortgagee. | It is the person who grants the mortgage.
+Two legal mortgages of the same registered title are created on different days. What decides which has priority? = order of registration / by date of registration / date of registration / in order of registration / the order they were registered | Not the order in which they were created. | Look at the register.
+A lender sells for £200,000 when it is owed £150,000, and there are no other mortgages. Who gets the surplus? = the borrower / borrower / next mortgagee / the next lender or the borrower / next lender / the mortgagor | Any later mortgagee is paid first. | It was their property.
+Which 2001 House of Lords case sets out the steps a lender takes when a wife guarantees her husband's business debts? = Royal Bank of Scotland v Etridge / Etridge / RBS v Etridge / Royal Bank of Scotland v Etridge No 2 | The guarantor should get independent legal advice. | It is known by a surname starting with E.
+## land-lease
+Which 1985 case held that exclusive possession for a term at a rent normally creates a tenancy, whatever the label? = Street v Mountford / Street | The label used by the parties isn't decisive. | It was a 1985 House of Lords case.
+An occupier rents a room, but the owner comes in at will to clean and change sheets. What does the occupier have instead of a lease? = licence / a licence / a license / license | It is only a personal permission. | A lodger has one.
+What length of lease must be made by deed to be legal? = over three years / more than three years / more than 3 years / over 3 years | Shorter ones can be made informally if they meet s 54(2). | The dividing line is a small number of years.
+A tenant with eight years left grants a five-year lease of the same premises to someone else. What is this called? = underletting / subletting / a sublease / sublease / underlease / an underlease / sub-letting / subletting it | An assignment transfers the whole term. | The tenant becomes a landlord too.
+## trust-certain
+Name the three certainties from *Knight v Knight*. = intention, subject matter and objects / intention subject and objects / intention subject matter objects / subject matter intention and objects | *Knight v Knight*. | They cover whether, what and who.
+A will gives money to Sam "in the hope that he will help his sister". There is no certainty of intention. What does Sam get? = an absolute gift / the money outright / the money / it is a gift / a gift / gift / no trust / absolute gift / there is no trust / the recipient keeps it / outright gift | The recipient takes the property outright. | The words didn't impose a duty.
+A settlor transfers £50,000 to trustees for objects too uncertain to identify. On what type of trust do they hold it? = resulting trust / a resulting trust / held on resulting trust / resulting trust for the settlor / it goes back to the settlor | The property returns to the settlor or estate. | It jumps back.
+Which 1971 House of Lords case set the "is or is not" test for discretionary trusts? = McPhail v Doulton / McPhail | "Is or is not" a member of the class. | It is a 1971 House of Lords case.
+## trust-constitute
+Under s 53(1)(b) of the Law of Property Act 1925, by what must a declaration of trust of land be evidenced? = writing / signed writing / in writing | Law of Property Act 1925, s 53(1)(b). | Speaking isn't enough.
+A beneficiary wants to give their equitable interest to a friend. In what form must this be done under s 53(1)(c)? = in writing / writing / signed writing / by signed writing | Law of Property Act 1925, s 53(1)(c). | The same section covers trusts of land.
+Who holds the legal title to the property once an express trust is fully constituted? = the trustees / trustees / trustee / the trustee | The beneficiaries hold the equitable interest. | They manage the property.
+Which 1862 case is the authority that equity will not perfect an imperfect gift? = Milroy v Lord / Milroy | *Re Rose* and *Strong v Bird* are exceptions. | It involved shares in a Louisiana bank.
+## trust-benefit
+Which law officer can bring proceedings to enforce a charitable trust on the public's behalf? = Attorney General / the Attorney General / the AG | The Charity Commission regulates charities. | It is a law officer.
+Which body registers and regulates charities in England and Wales? = Charity Commission / the Charity Commission | It keeps the register of charities. | The name says what it does.
+Private trusts are limited by the rule against perpetuities. Which type of purpose trust can last forever? = charitable / charitable trust / a charitable trust / charity / charitable trusts | The purpose must be exclusively charitable. | It must benefit the public.
+A testator leaves money to maintain a pet, with no reference to a life. For how many years at most can this trust last at common law? = 21 years / 21 / twenty-one years | Or a life in being plus 21 years. | It is a generation, roughly.
+## trust-implied
+Lee pays the whole price of shares, which are put in his friend Mo's name with no sign of a gift. What type of trust is presumed? = resulting trust / a resulting trust / purchase money resulting trust | It is rebutted by proof of a gift. It isn't the usual approach for a family home. | The benefit jumps back to the payer.
+An unmarried couple buy a home in joint names with no declaration of trust. Under *Stack v Dowden*, what shares are presumed? = equal shares / equal / 50/50 / 50 50 / half each / joint and equal | *Stack v Dowden*. | Equity follows the law.
+Which 2011 Supreme Court case let a court impute fair shares in a home held in joint names? = Jones v Kernott / Jones / Stack v Dowden / Kernott | It followed *Stack v Dowden*. | It was a 2011 Supreme Court case.
+In proprietary estoppel, what is the court's remedy aimed at preventing, according to *Guest v Guest*? = unconscionability / unconscionable result / an unconscionable result / unfairness / injustice | *Guest v Guest*. | It is equity's favourite long word.
+## trust-fiduciary
+A trustee makes an honest but unauthorised profit from their position, as in *Boardman v Phipps*. What must they do with it? = account for it / hand it over / give it up / account to the principal / pay it over / hold it on trust | Honesty is no defence. *Boardman v Phipps*. | They can't keep it.
+Whose fully informed consent lets a trustee buy trust property without breaching the self-dealing rule? = the beneficiaries / beneficiaries / all the beneficiaries / the court / the trust instrument / the settlor | All must be adult and give informed consent. The trust document or court can also authorise it. | The rule protects them.
+Which claim lies against a stranger who helps a breach of trust but never receives trust property? = dishonest assistance / accessory liability | The other claim, knowing receipt, needs receipt for their own benefit. | It has two words: a state of mind and a form of help.
+What type of clause in a trust deed lets a solicitor trustee be paid for their work? = charging clause / a charging clause / remuneration clause / charge clause | Without one, s 29 of the Trustee Act 2000 may help a professional trustee. | It is about sending bills.
+## trust-trustee
+What is the maximum number of trustees who can hold the legal title to land on trust? = four / 4 / up to four / maximum four | Trusts of other property have no such limit. | It is the same as the limit on legal owners.
+Three trustees of a private trust disagree on an investment, two to one. What level of agreement do they need? = unanimity / unanimous / all three / unanimous agreement / all of them / all must agree | Unless the trust document allows majority decisions. | Two out of three isn't enough.
+What must trustees normally obtain and consider before investing, under s 5 of the Trustee Act 2000? = proper advice / advice / professional advice / investment advice | Trustee Act 2000, s 5, unless unnecessary or inappropriate. | They should ask someone qualified.
+Under s 36 of the Trustee Act 1925, who has the first right to appoint a replacement trustee? = the person named in the trust / person nominated in the trust instrument / the person nominated in the trust / the person named in the trust deed / nominated person | If there is none, the continuing trustees do so. | Look at the trust document first.
+## trust-breach
+Trustees lose money through an unauthorised investment. Against whom does the beneficiary bring a personal claim? = the trustees / trustees / trustee / the trustee | Their liability is joint and several. | They owed the duty.
+Trust property is sold to someone who pays full price in good faith. What is the name for this buyer, who defeats the beneficiary's proprietary claim? = bona fide purchaser / a bona fide purchaser / bona fide purchaser for value without notice / purchaser for value without notice / a bona fide purchaser for value | So does dissipation of the property. | It is equity's darling.
+Which type of breach of trust has no limitation period under s 21(1) of the Limitation Act 1980? = fraud / fraudulent breach / fraudulent / a fraudulent breach / fraudulent breach of trust | Nor is there one for recovering trust property the trustee still holds. | It is the most dishonest kind.
+A trustee buys shares with trust money and they double in value. Which type of claim, personal or proprietary, lets the beneficiary share in the rise? = proprietary / a proprietary claim / proprietary claim / constructive trust | The beneficiary can take a share of the increase. | It attaches to the asset.
+## prop-title
+In a residential sale, who drafts the contract and sends the contract pack to the other side? = the seller's solicitor / seller's solicitor / seller / the seller / the seller's conveyancer / sellers solicitors / seller's conveyancer | The buyer's solicitor then approves or amends it. | This side has the title documents.
+In a freehold sale, whose solicitor investigates title and raises requisitions? = the buyer's / buyer's / the buyer's solicitor / buyer's solicitor / buyer / the buyer | Also for the lender, if acting for both. | This side carries the risk of a bad title.
+What does the seller's solicitor get from HM Land Registry to prove a registered title to the buyer? = official copies / official copies of the register / official copy entries / the official copies / official copy of the register and title plan | They include the title plan. | They come from Land Registry.
+The proprietorship register has a restriction barring dispositions by a sole proprietor. What form of beneficial co-ownership does it suggest? = tenancy in common / a tenancy in common / tenants in common / trust / a trust of land | The buyer should pay two trustees to overreach. | The co-owners probably hold separate shares.
+## prop-search
+Whose solicitor orders the local, drainage and environmental searches before exchange? = the buyer's solicitor / buyer's solicitor / buyer / the buyer / the buyer's conveyancer | The seller needn't reveal physical defects. | *Caveat emptor* explains why.
+Which pre-contract search tells a buyer whether the road outside is adopted by the council? = local search / local authority search / the local authority search / CON29 / local authority enquiries / CON 29 | It is in the CON29 enquiries. | Ask the council.
+Which pre-contract search tells a buyer whether the house is connected to the public sewer? = drainage and water search / drainage search / water and drainage search / water search / CON29DW | It is sent to the water company. | Follow the pipes.
+Which Law Society form does a residential seller fill in about boundaries, disputes and alterations? = TA6 / property information form / the property information form / form TA6 | The TA10 covers fittings and contents. | It is one of the TA forms.
+## prop-finance
+At which stage of a sale does the buyer lose the right to withdraw without being in breach? = exchange / on exchange / exchange of contracts / at exchange / on exchange of contracts | Until then either side can withdraw. | It isn't completion.
+Under the Standard Conditions of Sale, who bears the risk if the house burns down between exchange and completion? = the buyer / buyer / the purchaser | Risk passes to the buyer on exchange. | Risk moves early.
+Under the Standard Conditions, in what capacity does the seller's solicitor normally hold the deposit until completion? = as stakeholder / stakeholder / a stakeholder | Except where it is used for the seller's related purchase. | They hold it for both sides.
+One solicitor holds both signed parts of the contract when exchanging by telephone. Which Law Society formula is used? = Formula A / A | Formula B is used when each holds their own client's part. | It comes first in the alphabet.
+## prop-complete
+In a sale of registered land, who normally drafts the TR1? = the buyer's solicitor / buyer's solicitor / buyer / the buyer / the buyer's conveyancer | The seller's solicitor drafts the contract. | It is the opposite of the contract.
+Which party pays Stamp Duty Land Tax on the purchase of a house in Leeds? = the buyer / buyer / the purchaser / purchaser | It applies to land in England and Northern Ireland. | It isn't the seller.
+Who undertakes to pay off the seller's mortgage from the completion money? = the seller's solicitor / seller's solicitor / seller / the seller / seller's conveyancer | They give the buyer an undertaking to do so. | They receive the sale money.
+Completion of a registered freehold was yesterday. At what later event does the buyer become the legal owner? = on registration / registration / when registered / when it is registered | Land Registration Act 2002, s 27. | It isn't on completion.
+## prop-lease
+Who prepares the first draft of a new commercial lease? = the landlord's solicitor / landlord's solicitor / landlord / the landlord | The tenant's solicitor then negotiates it. | It is the side granting the interest.
+Which document records a commercial landlord's consent to its tenant transferring the lease? = licence to assign / a licence to assign / license to assign | The outgoing tenant normally pays the landlord's costs. | It is a form of permission.
+In a lease of one floor of an office block, who normally insures the building? = the landlord / landlord | The tenant pays its share through insurance rent. | One party arranges it and the others contribute.
+The market rent has dropped by review date, and the review clause is upward-only. What does the clause prevent? = a decrease in rent / rent going down / rent falling / the rent going down / a rent reduction / reduction in rent / decrease | A ban on these in new commercial leases has been enacted but was not in force at our last check. | Think which direction is blocked.
+## prop-breach
+A tenant took a lease in 1990 and assigned it in 2000. On what basis is the original tenant still liable to the landlord? = privity of contract / contract / contractual / privity | This applies to leases granted before 1996, for the whole term. | The tenant's own agreement with the landlord still counts.
+Which statute releases a tenant from the covenants when it lawfully assigns a lease granted in 2010? = Landlord and Tenant (Covenants) Act 1995 / the 1995 Act / 1995 Act / LTCA 1995 / Landlord and Tenant Covenants Act 1995 | An authorised guarantee agreement may still be required. | It is a statute from the 1990s.
+Which statutory procedure lets a commercial landlord seize goods for unpaid rent without going to court? = CRAR / commercial rent arrears recovery | It replaced distress in 2014. | It is a four-letter acronym.
+A landlord forfeits for rent arrears and the tenant then pays in full. What can the tenant ask the court for? = relief from forfeiture / relief / relief against forfeiture | It is usually given for rent if the arrears are paid. | It undoes the loss of the lease.
+## prop-tenure
+Which statute gives a business tenant the right to renew its lease? = Landlord and Tenant Act 1954 / the 1954 Act / LTA 1954 / 1954 Act | It can be excluded before the lease is entered into. | It dates from the 1950s.
+Who starts the process of ending a business tenancy by serving a s 25 notice under the 1954 Act? = the landlord / landlord | A tenant serves a section 26 request. | It is the opposite of section 26.
+A landlord opposes renewal only because it plans to redevelop, and succeeds. What is the tenant entitled to when it leaves? = compensation / statutory compensation | It is based on rateable value. | It is money.
+On what basis does the court set the rent for a renewed lease under s 34 of the Landlord and Tenant Act 1954? = open market rent / market rent / the open market rent / the market rent | Section 34, ignoring the tenant's own improvements and goodwill. | It isn't the old rent.
+## crim-core
+Under *Woolmington v DPP*, which side must prove the defendant's guilt? = the prosecution / prosecution / the Crown / Crown | Beyond reasonable doubt. *Woolmington v DPP*. | The defendant is presumed innocent.
+*R v Miller*: a man starts a fire by accident, then does nothing. What created his duty to act? = creating a dangerous situation / creating the danger / he created the danger / he created the dangerous situation / creation of a dangerous situation / he started the fire / creating a danger | Other duties come from contract, statute, relationship and assuming care. | He was responsible for how it began.
+Which 2003 House of Lords case overruled *Caldwell* and made recklessness subjective? = R v G / G / R v G and R | It overruled *Caldwell*. | The case name is a single letter.
+In *Fagan v Metropolitan Police Commissioner*, a car was left on an officer's foot. Which principle about the timing of actus reus and mens rea was in issue? = coincidence / contemporaneity / coincidence of actus reus and mens rea / contemporaneity principle | Courts stretch it with the continuing act approach. | They must overlap in time.
+## crim-person
+Which section of the Offences Against the Person Act 1861 covers assault occasioning actual bodily harm? = 47 / s 47 / section 47 | Offences Against the Person Act 1861. | It is the highest of the main numbers.
+In which court is a charge of common assault normally tried? = magistrates' court / the magistrates' court / magistrates court / magistrates | It is summary only. | It isn't the Crown Court, by itself.
+Which case held that silent telephone calls can be an assault? = R v Ireland / Ireland / R v Ireland and Burstow | The victim must apprehend immediate unlawful force. | The case shares its name with a country.
+Which 1993 House of Lords case held that consent was no defence to actual bodily harm in sadomasochistic acts? = R v Brown / Brown | Exceptions include surgery and properly run sport. | The name is also a colour.
+## crim-homicide
+What intention must the prosecution prove for murder? = to kill or cause serious harm / intention to kill or cause GBH / intention to kill or cause serious harm / kill or cause GBH / intent to kill or cause GBH / kill or cause serious harm / to kill or cause GBH | This is malice aforethought. | There are two alternatives.
+A jury accepts loss of control. Of which offence is the defendant convicted instead of murder? = manslaughter / voluntary manslaughter | It is a partial defence. | The judge then has a choice of sentence.
+Which matter does s 55 of the Coroners and Justice Act 2009 say must be disregarded as a qualifying trigger on its own? = sexual infidelity / infidelity | *R v Clinton* allows it as context for another trigger. | It is about a partner's unfaithfulness.
+A single punch kills, with no intention to kill or cause serious harm. Which category of manslaughter is this: voluntary or involuntary? = involuntary / involuntary manslaughter / unlawful act manslaughter / constructive manslaughter | There was no intention to kill or cause serious harm. | It is the opposite of voluntary.
+## crim-theft
+Which statute defines theft in its first section? = Theft Act 1968 / the 1968 Act / Theft Act | Section 1. | It dates from the 1960s.
+How many elements must be proved for theft under s 1 of the Theft Act 1968? = five / 5 | Dishonesty, appropriation, property, belonging to another, intention permanently to deprive. | Two are mental and three are conduct or facts.
+Which kind of property can't normally be stolen, under s 4(2) of the Theft Act 1968? = land / real property | There are exceptions, such as for trustees and things severed from it. | It is hard to carry away.
+A thief threatens to stab a shopkeeper in order to take the till money. Which added element makes this robbery? = force / use or threat of force / force or threat of force / violence / the use of force / force or the threat of force | It must be used in order to steal, before or at the time. | The victim is made afraid.
+## crim-damage
+Which statute creates the offence of criminal damage? = Criminal Damage Act 1971 / the 1971 Act / Criminal Damage Act | Aggravated damage is in s 1(2). | It dates from the 1970s.
+A person sets fire to their own house, reckless as to whether the lodger will die. What must the prosecution show was endangered for the aggravated offence? = life / human life / the life of another / another's life / a life | Criminal Damage Act 1971, s 1(2). The property can be the defendant's own. | It is more serious than property.
+Which statute contains the offence of fraud by false representation in its s 2? = Fraud Act 2006 / the 2006 Act / Fraud Act | Section 2. | It dates from 2006.
+At what point is fraud by false representation complete, even if no one is fooled? = when the representation is made / when it is made / on making the representation / making the representation / when the false representation is made / when the statement is made | No gain or loss need actually happen. | It is earlier than any payment.
+## crim-defence
+Under *DPP v Majewski*, for which category of offence is voluntary intoxication no defence? = basic intent / crimes of basic intent / basic intent offences / basic intent crimes / offences of basic intent | Drunkenness is itself treated as reckless. | It is the opposite of specific intent.
+Name an offence of specific intent, for which voluntary intoxication can negate mens rea. = murder / theft / robbery / burglary / wounding with intent / s 18 / section 18 GBH / GBH with intent / attempt / section 18 / fraud | Intoxication can show that the intention was not formed. | It can't be committed recklessly.
+How much force may a person use in self-defence, on the facts as they believed them to be? = reasonable force / reasonable / a reasonable amount / proportionate / proportionate force | It is judged on the facts as the defendant believed them to be. | It is the law's favourite adjective.
+A man could have walked away but hit an attacker first. To which question is his chance to retreat relevant? = whether force was reasonable / reasonableness / reasonable force / whether the force was reasonable / reasonableness of the force / whether the force used was reasonable | There is no duty to retreat. | It is about how much force is allowed.
+## crim-parties
+Ed drives the getaway car while Flo robs the bank. What is Flo's role called in criminal law? = the principal / principal / principal offender | Those who help are accessories. | It is the same word as for a head teacher.
+Under s 1 of the Criminal Attempts Act 1981, how far must the defendant's act go beyond planning? = more than merely preparatory / beyond mere preparation / beyond preparation / more than preparatory / more than mere preparation | Criminal Attempts Act 1981, s 1. | Buying the tools isn't enough.
+Which 1986 House of Lords case held that a person can attempt the impossible, where a suitcase held harmless powder? = R v Shivpuri / Shivpuri | He believed he was handling drugs. | The name begins with S.
+An accomplice changes his mind an hour before a planned burglary. What must he do, at the least, to withdraw? = tell the others / communicate withdrawal / communicate his withdrawal / communicate it / communicate it to the others / tell them / communicate / warn them | If the crime has begun, he may have to try to stop it. | Silently staying at home isn't enough.
+## cp-station
+Which officer decides whether an arrested person can be detained at the police station? = the custody officer / custody officer / custody sergeant / the custody sergeant | It must be necessary to obtain or preserve evidence. | They are usually a sergeant.
+What does a wealthy suspect pay for the duty solicitor's advice at the police station? = nothing / free / it is free / £0 / zero / no charge | It is free whatever the suspect's means. | Means don't matter.
+What minimum police rank can authorise delaying a suspect's access to a solicitor? = superintendent / a superintendent / superintendent or above | The offence must be indictable. | It is higher than inspector.
+Besides a solicitor, who must be present when police interview a 16-year-old suspect? = appropriate adult / an appropriate adult / the appropriate adult / parent / a parent | A solicitor doesn't fill this role. | It isn't the solicitor.
+## cp-ident
+Under PACE Code D, which identification procedure is normally offered to a known, available suspect first? = video identification / VIPER / a video identification / video / video parade / video id | Code D of PACE. | It is done on a screen.
+Which PACE Code of Practice governs identification procedures? = Code D / D | Code C covers detention and questioning. | It comes straight after detention.
+The defence says a confession was obtained by oppression. Who has the burden of proof under s 76 of PACE? = the prosecution / prosecution / the Crown | Beyond reasonable doubt. PACE, s 76. | It isn't the person who confessed.
+A confession was obtained by oppression but is clearly true. What must the court do with it under s 76 of PACE? = exclude it / exclude / exclude the confession / it must be excluded / not admit it / refuse to admit it | There is no discretion, unlike s 78. | Truth makes no difference.
+## cp-bail
+Which section of the Bail Act 1976 creates the general right to bail before conviction? = 4 / section 4 / s 4 | The exceptions are in Schedule 1. | It is a single digit between 3 and 5.
+In which court must a defendant charged with murder apply for bail? = Crown Court / the Crown Court / Crown | Magistrates can't grant it. | It isn't the first court they see.
+Which statute sets out the grounds for refusing bail? = Bail Act 1976 / the 1976 Act / Bail Act | It sets the exceptions in Schedule 1. | It dates from the 1970s.
+How many full bail applications can a defendant normally make in the magistrates' court without a change of circumstances? = two / 2 | More need a change of circumstances. | It is more than one.
+## cp-first
+In which court does a defendant charged with robbery make their first appearance? = magistrates' court / the magistrates' court / magistrates court / magistrates | Indictable only cases are then sent to the Crown Court. | It is the lower court.
+In an either-way case, what is the defendant asked to indicate before the magistrates consider allocation? = their plea / plea / a plea / guilty or not guilty / intended plea | A guilty indication means no allocation hearing. | It is one of two short answers.
+Magistrates accept jurisdiction over a theft charge. Who can still insist on Crown Court trial? = the defendant / defendant / the accused / accused | They can elect Crown Court trial. | They can choose a jury.
+Which document must a Crown Court defendant serve to set out the nature of their defence? = defence statement / a defence statement / defence case statement | It is voluntary in the magistrates' court. | It sets out the defence case.
+## cp-proof
+Which statute governs the admissibility of hearsay and bad character in criminal trials? = Criminal Justice Act 2003 / CJA 2003 / the 2003 Act | It also governs bad character. | It dates from 2003.
+How many gateways in s 101(1) of the Criminal Justice Act 2003 can let in a defendant's bad character? = seven / 7 | They run from (a) to (g). | Count the letters a to g.
+Through which lettered gateway in s 101(1) does the prosecution admit convictions showing propensity? = (d) / d / gateway d / gateway (d) / section 101(1)(d) | It covers important matters in issue between defendant and prosecution. | It is the middle one of seven.
+Under s 114(1)(c) of the Criminal Justice Act 2003, whose agreement makes hearsay admissible? = all parties / the parties / all the parties / both parties / the prosecution and defence / prosecution and defence | Criminal Justice Act 2003, s 114(1)(c). | Everyone must be happy.
+## cp-trial
+Which side opens its case and calls its witnesses first in a criminal trial? = the prosecution / prosecution / the Crown / prosecution witnesses | The defence case follows. | They have the burden of proof.
+How many jurors are sworn in for a Crown Court trial? = twelve / 12 | A majority of 10 to 2 may be accepted later. | It is a dozen.
+A defendant chooses not to give evidence at trial. What may the jury draw from this under s 35 of the 1994 Act? = adverse inference / an adverse inference / inference / adverse inferences / an inference / inferences | They can't convict on it alone. | It counts against the defendant.
+In which stage of questioning a witness are leading questions allowed? = cross-examination / cross examination / cross / in cross-examination | They aren't allowed in chief on disputed matters. | The other side asks the questions.
+## cp-sentence
+What is the maximum reduction in sentence for a guilty plea at the first stage of proceedings? = one third / a third / one-third / 1/3 / 33% | It is for a plea at the first stage of proceedings. | It is a fraction.
+Which court hears a defendant's appeal against conviction after a Crown Court trial? = Court of Appeal / the Court of Appeal / Court of Appeal Criminal Division | Permission or a certificate is needed. | It has a Criminal Division.
+What must a judge follow when sentencing, unless it would be contrary to the interests of justice? = sentencing guidelines / the sentencing guidelines / guidelines / Sentencing Council guidelines | Unless that would be contrary to the interests of justice. | The Sentencing Council writes them.
+On an appeal from the magistrates' court to the Crown Court, who sits with the judge to rehear the case? = magistrates / two magistrates / lay magistrates / justices | There is no jury. | It isn't a jury.
+## cp-youth
+A 14-year-old appears in the youth court. Who must normally attend with them? = parent or guardian / a parent or guardian / a parent / parent / guardian / their parent | Unless that would be unreasonable. | It is someone from home.
+Name one type of person, not involved in the case, who can attend a youth court hearing even though the public can't. = press / the press / journalist / journalists / reporter / a journalist / media / reporters / the media | Reports must not identify the young person. | They write about what they see.
+Which custodial sentence of 4 months to 2 years can a youth court impose on a 15-year-old? = detention and training order / DTO / a detention and training order | It lasts from 4 months to 2 years. | It has three initials.
+Besides English, which language may a witness choose to speak in a Cardiff court? = Welsh / the Welsh language / Cymraeg | Welsh Language Act 1993, s 22. | It is an official language there.

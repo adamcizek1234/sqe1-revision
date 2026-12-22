@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>SQE1 revision</title>
+<meta name="claude:search" content="Revision app for the SQE1 exam in January 2027. Short notes on all FLK1 and FLK2 subjects, 601 practice questions with explanations, spaced review, 457 flashcards with typed answers, and timed mock sessions in the 2027 format.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400..700;1,400..700&family=Atkinson+Hyperlegible+Mono:wght@400..600&display=swap">
+<style>
+:root{color-scheme:light;--paper:#f3f5f6;--surface:#fff;--fill:#edf1f2;--ink:#14191f;--muted:#53606a;--line:rgba(20,28,38,.12);--accent:#0b5d66;--on-accent:#fff;--soft:#dceef0;--band:#c4e0e2;--ok:#1c6b45;--ok-bg:#e1f3e8;--ok-m:#2f9c62;--warn:#855006;--warn-bg:#fbeed5;--warn-m:#dd9a24;--bad:#a92f28;--bad-bg:#fae6e3;--bad-m:#d5554b;--shadow:0 1px 2px rgba(20,28,38,.05),0 4px 14px rgba(20,28,38,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#101314;--surface:#1a1e20;--fill:#252b2d;--ink:#eceff0;--muted:#a5afb4;--line:rgba(255,255,255,.12);--accent:#7accd3;--on-accent:#08282c;--soft:#1c3a3e;--band:#16363a;--ok:#74d09f;--ok-bg:#17342a;--ok-m:#48ac78;--warn:#e8b765;--warn-bg:#392c14;--warn-m:#d39a37;--bad:#f49c93;--bad-bg:#40211f;--bad-m:#d9665c;--shadow:none}}
+:root[data-theme=dark]{color-scheme:dark;--paper:#101314;--surface:#1a1e20;--fill:#252b2d;--ink:#eceff0;--muted:#a5afb4;--line:rgba(255,255,255,.12);--accent:#7accd3;--on-accent:#08282c;--soft:#1c3a3e;--band:#16363a;--ok:#74d09f;--ok-bg:#17342a;--ok-m:#48ac78;--warn:#e8b765;--warn-bg:#392c14;--warn-m:#d39a37;--bad:#f49c93;--bad-bg:#40211f;--bad-m:#d9665c;--shadow:none}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(var(--band),var(--paper) 300px) no-repeat var(--paper);color:var(--ink);font:400 16px/1.5 "Atkinson Hyperlegible Next",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;text-align:left;padding:0}
+a{color:var(--accent)}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1{font-size:34px;line-height:1.15;letter-spacing:-.02em;outline:0}
+h2{font-size:19px;line-height:1.3}
+h3{font-size:16px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.num{font-family:"Atkinson Hyperlegible Mono",ui-monospace,monospace;font-size:.92em}
+.muted{color:var(--muted)}.sm{font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#rail{position:fixed;inset:12px auto 12px 12px;width:284px;background:color-mix(in srgb,var(--surface) 88%,transparent);border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;z-index:5}
+.rtop{padding:14px 12px 8px;display:grid;gap:10px}
+.brand{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:18px;padding-left:6px;min-height:44px}
+.search{display:flex;align-items:center;gap:8px;background:var(--fill);border-radius:10px;padding:0 10px;color:var(--muted)}
+.search input{border:0;background:none;outline:0;width:100%;height:44px;color:var(--ink);min-width:0}
+.search:focus-within{outline:3px solid var(--accent)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--fill);border-radius:12px;padding:4px}
+.tabs button{min-height:44px;border-radius:9px;text-align:center;font-weight:600;font-size:15px}
+.tabs button[aria-current]{background:var(--surface);box-shadow:var(--shadow)}
+.rlist{overflow:auto;flex:1;padding:0 8px 10px}
+.rlist h3{font-size:14px;color:var(--muted);font-weight:600;padding:12px 10px 4px}
+.rlist button{display:flex;width:100%;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border-radius:10px;font-size:15px;line-height:1.25}
+.rlist button span:first-child{flex:1}
+.rlist button:hover,.row:hover{background:var(--fill)}
+.rlist button[aria-current]{background:var(--soft);font-weight:600}
+.rfoot{border-top:1px solid var(--line);padding:12px 18px 14px}
+.ring{width:18px;height:18px;border-radius:50%;flex:none;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--line) 0);-webkit-mask:radial-gradient(circle 5.5px,transparent 98%,#000);mask:radial-gradient(circle 5.5px,transparent 98%,#000)}
+#bar{display:none}
+#main{margin-left:308px;padding:36px 28px 60px;max-width:1140px}
+.head{margin-bottom:22px;display:grid;gap:6px}
+.card{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--line);padding:22px 24px}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.col{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 16px;border-radius:10px;background:var(--fill);font-weight:600;text-align:center}
+.btn:hover{background:color-mix(in srgb,var(--fill) 88%,var(--ink))}
+.btn.p{background:var(--accent);color:var(--on-accent)}
+.btn.p:hover{background:color-mix(in srgb,var(--accent) 88%,var(--ink))}
+.btn[disabled]{opacity:.5;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.row{display:flex;width:calc(100% + 20px);margin:0 -10px;align-items:center;gap:12px;min-height:52px;padding:8px 10px;border-radius:10px}
+.row>.t{flex:1;min-width:0}.row b{font-weight:600}
+.row .t span{display:block;color:var(--muted);font-size:14px}
+.meter{height:7px;border-radius:4px;background:var(--line);overflow:hidden;display:flex}
+.meter i{display:block;height:100%}
+.prog{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(50px,1fr) 46px;gap:12px;align-items:center;font-size:15px;min-height:44px;width:calc(100% + 20px);margin:0 -10px;padding:4px 10px;border-radius:10px}
+button.prog:hover{background:var(--fill)}
+.prog .num{text-align:right}
+.count{display:flex;gap:12px 40px;flex-wrap:wrap;margin:4px 0 16px}
+.count b{display:block;font-size:40px;line-height:1.05;letter-spacing:-.02em}
+.tag{display:inline-block;border-radius:6px;padding:2px 8px;font-size:14px;font-weight:600;background:var(--fill);color:var(--muted);white-space:nowrap}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}.tag.warn{background:var(--warn-bg);color:var(--warn)}.tag.bad{background:var(--bad-bg);color:var(--bad)}
+.notes{line-height:1.6;max-width:76ch}
+.notes ul{margin-block:0;padding-left:20px}.notes li{margin:0 0 9px}
+.notes>*+*,.notes>*+ul{margin-top:16px}
+.key{background:var(--soft);border-radius:10px;padding:12px 16px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:10px 12px}
+th{background:var(--fill);font-weight:600}
+tbody tr+tr td{border-top:1px solid var(--line)}
+td:first-child{font-weight:600}
+.c4,.c5{min-width:560px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:8px 14px;border-radius:10px;background:var(--fill);font-weight:600;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.seg .r0[aria-pressed=true]{background:var(--bad-bg);color:var(--bad);box-shadow:inset 0 0 0 2px var(--bad-m)}
+.seg .r1[aria-pressed=true]{background:var(--warn-bg);color:var(--warn);box-shadow:inset 0 0 0 2px var(--warn-m)}
+.seg .r2[aria-pressed=true]{background:var(--ok-bg);color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok-m)}
+textarea,.field{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:11px 13px;min-height:46px;font-size:16px}
+textarea{min-height:96px;resize:vertical}
+select.field{width:auto;max-width:100%}
+label.l{display:block;font-weight:600;margin-bottom:6px}
+.quiz{max-width:820px}
+.qtop{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-bottom:12px;min-height:44px}
+.stem{font-size:19px;line-height:1.5;margin-bottom:18px;outline:0}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);min-height:50px;background:var(--surface);align-items:flex-start}
+button.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt[disabled]{cursor:default}
+.opt .k{font-family:"Atkinson Hyperlegible Mono",monospace;font-weight:600;color:var(--muted);flex:none}
+.opt .o{flex:1}
+.opt[aria-pressed=true]{border-color:var(--accent);background:var(--soft)}
+.opt.ok{border-color:var(--ok-m);background:var(--ok-bg)}
+.opt.bad{border-color:var(--bad-m);background:var(--bad-bg)}
+.opt em{font-style:normal;font-weight:600;font-size:14px;flex:none}
+.opt.ok em{color:var(--ok)}.opt.bad em{color:var(--bad)}
+#hint[hidden]{display:none}.why{margin-top:16px;background:var(--fill);border-radius:12px;padding:14px 16px;display:grid;gap:8px}
+.mycard{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line);margin-top:12px}.mycard+.mycard{margin-top:0}.mycard>div:first-child{flex:1 1 260px;min-width:0;overflow-wrap:anywhere}
+.tabs button:last-child:nth-child(odd){grid-column:span 2}
+#cformh{scroll-margin-top:70px;outline:0}
+.nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.nav button{height:44px;border-radius:8px;background:var(--fill);text-align:center;position:relative;font-size:14px}
+.nav .a{background:var(--soft);color:var(--accent);font-weight:600}
+.nav .f::after{content:"";position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:var(--warn-m)}
+.nav [aria-current]{outline:2px solid var(--accent);outline-offset:1px}
+.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.stack>*{min-width:0}
+.foot{margin-top:28px;color:var(--muted);font-size:14px;max-width:76ch}
+.split{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+@media (max-width:1080px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){
+#bar{display:flex;position:sticky;top:0;z-index:4;align-items:center;gap:4px;padding:6px 10px;background:var(--surface);border-bottom:1px solid var(--line);font-weight:700}
+#bar span{flex:1;padding-left:4px}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:10px}
+#rail{display:none;inset:0;width:auto;border-radius:0;border:0;background:var(--surface)}
+#rail.open{display:flex}
+#main{margin:0;padding:22px 16px 48px}
+h1{font-size:28px}.card{padding:18px 16px}.stem{font-size:18px}
+.close{display:grid!important}}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:10px}
+.close{display:none}
+@media (prefers-reduced-motion:no-preference){.btn,.opt,.row{transition:background .12s,border-color .12s}}
+</style>
+</head>
+<body>
+<div id="bar"><button class="ib" id="menu" data-a="menu" aria-label="Open menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span>SQE1 revision</span><button class="ib" data-a="go" data-v="home" aria-label="Home"><svg class="i" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button></div>
+<nav id="rail" aria-label="Main">
+<div class="rtop">
+<div class="brand">SQE1 revision<button class="ib close" data-a="menu" aria-label="Close menu"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg><label class="sr" for="find">Search notes and questions</label><input id="find" type="search" placeholder="Search" autocomplete="off"></div>
+<div class="tabs" id="tabs"></div>
+</div>
+<div class="rlist" id="rlist"></div>
+<div class="rfoot" id="rfoot"></div>
+</nav>
+<main id="main"></main>
+<div id="live" class="sr" aria-live="polite"></div>
+<script>
+/*CONTENT*/
+</script>
+<script>
+{
+const $ = s => document.querySelector(s), SUBS = window.SQE, main = $("#main");
+const Q = {}, T = {}, SUB = {}, RC = {}, NOW = () => Math.floor(Date.now() / 1000);
+for (const s of SUBS) {
+  SUB[s.id] = s; s.flk = s.ses[0] < 3 ? 1 : 2; s.qs = [];
+  s.topics.forEach((t, i) => { T[t.id] = t; t.sub = s; t.i = i; for (const q of t.qs) { Q[q.id] = q; q.t = t; s.qs.push(q); } });
+  for (const t of s.topics) t.rc = [];
+  for (const r of s.rc) { RC[r.id] = r; r.sub = s; T[r.t].rc.push(r); }
+}
+const ALLR = Object.values(RC), ALLQ = Object.values(Q), ALLT = Object.values(T);
+const SES = { 1: "Business, Dispute Resolution and Legal Services", 2: "Tort, Contract and the Legal System", 3: "Wills, Trusts, Land and Solicitors Accounts", 4: "Property Practice, Criminal Law and Practice, and Solicitors Accounts" };
+const DATES = { f1: ["2027-01-11", "2027-01-12", "2027-01-13", "2027-01-14", "2027-01-15"], f2: ["2027-01-18", "2027-01-19", "2027-01-20", "2027-01-21", "2027-01-22"] };
+const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt() + ";");
+const plain = h => h.replace(/<[^>]+>/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+const day = (d = new Date()) => Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5);
+const dayOf = iso => Math.floor(Date.parse(iso + "T00:00:00Z") / 864e5);
+const fmt = (n, o) => new Date(n * 864e5).toLocaleDateString("en-GB", { timeZone: "UTC", ...o });
+const pl = (n, w) => n + " " + w + (n === 1 ? "" : "s"), pc = (a, b) => b ? Math.round(100 * a / b) : 0;
+const clock = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(s % 60).padStart(2, "0"); };
+const ic = p => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`, GO = ic("M9 5l7 7-7 7");
+
+/* Saved state. q and r rows: [box, due day, times seen, times right, saved at, last result] */
+const blank = () => ({ q: {}, r: {}, t: {}, n: {}, c: {}, days: {}, mocks: [], pref: { f1: DATES.f1[0], f2: DATES.f2[0], goal: 20, at: 0 }, wipe: 0 });
+let S = blank(), cur = null, view = "home", arg = "", term = "", build = { subs: [], what: "all", n: 20 }, arm = "", navOpen = false;
+const ls = { get(k) { try { return JSON.parse(localStorage.getItem("sqe1:" + k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem("sqe1:" + k, JSON.stringify(v)); } catch {} } };
+function merge(a, b) {
+  const o = blank(); o.wipe = Math.max(a.wipe || 0, b.wipe || 0);
+  const newer = (k, at) => { for (const src of [a, b]) for (const [id, v] of Object.entries(src[k] || {})) if (at(v) > o.wipe && (!o[k][id] || at(v) > at(o[k][id]))) o[k][id] = v; };
+  newer("q", v => v[4]); newer("r", v => v[4]); newer("t", v => v[1]); newer("n", v => v[1]);
+  for (const src of [a, b]) {
+    if ((src.wipe || 0) >= o.wipe) for (const [d, n] of Object.entries(src.days || {})) o.days[d] = Math.max(o.days[d] || 0, n);
+    for (const m of src.mocks || []) if (m.at > o.wipe && !o.mocks.some(x => x.at === m.at)) o.mocks.push(m);
+    if (src.pref && src.pref.at >= o.pref.at) o.pref = { ...o.pref, ...src.pref };
+  }
+  /* Your own cards survive "Erase my progress"; a deleted card stays as an empty marker so it can't come back from another device. */
+  for (const src of [a, b]) for (const [id, v] of Object.entries(src.c || {})) if (!o.c[id] || v[5] > o.c[id][5]) o.c[id] = v;
+  o.mocks.sort((x, y) => x.at - y.at); o.mocks = o.mocks.slice(-30);
+  return o;
+}
+/* Sync: one document each for results, typed notes and your own cards, all private to the signed-in person. */
+let refs = null, pulled = false, busy = false, timer = 0, sync = "Connecting to your account", lastPull = 0, sent = {};
+const parts = () => { const { n, c, ...rest } = S; return { state: rest, notes: { n }, cards: { c } }; };
+function setSync(t) { if (t !== sync) { sync = t; foot(); } }
+async function pull() {
+  if (!refs) return; lastPull = Date.now();
+  try {
+    const [a, b, c] = await Promise.all([refs.state.get(), refs.notes.get(), refs.cards.get()]);
+    const before = JSON.stringify(S), rem = { ...(a.exists ? a.data() : {}), n: b.exists ? b.data().n || {} : {}, c: c.exists ? c.data().c || {} : {} };
+    S = merge(S, rem); ownCards();
+    if (a.exists && !a.metadata?.fromCache) pulled = true; else if (!a.metadata?.fromCache) pulled = true;
+    ls.set("state", S);
+    if (JSON.stringify(S) !== before) { rail(); if (["home", "progress", "subject", "practise", "mock"].includes(view) || view === "cards" && !dirty()) draw(); }
+    if (pulled) push();
+  } catch { setSync("Not synced. Saved in this browser."); retry(); }
+}
+let tries = 0;
+const retry = () => { clearTimeout(timer); timer = setTimeout(() => pulled ? push() : pull(), Math.min(6e4, 4e3 * 2 ** tries++)); };
+async function push() {
+  if (!refs || !pulled || busy) return; busy = true;
+  try {
+    for (const [k, v] of Object.entries(parts())) {
+      const j = JSON.stringify(v); if (sent[k] === j) continue;
+      setSync("Saving"); await refs[k].set(JSON.parse(j)); sent[k] = j;
+    }
+    tries = 0; setSync("Saved to your account");
+  } catch (e) {
+    if (e?.code === "quota_exceeded") setSync("Your storage is full. Saved in this browser only."); else { setSync("Not synced. Saved in this browser."); retry(); }
+  }
+  busy = false;
+  if (Object.entries(parts()).some(([k, v]) => k in sent && sent[k] !== JSON.stringify(v)) && !tries) queue();
+}
+const queue = () => { clearTimeout(timer); timer = setTimeout(push, 1500); };
+const save = () => { ls.set("state", S); queue(); };
+const saveCur = () => ls.set("cur", cur);
+async function connect() {
+  if (window.sqeApp) return setSync("Saved on this Mac"); /* the Mac app keeps its own copy */
+  try {
+    const use = window.claude?.use, db = use && await claude.use("db"), user = db && await claude.use("user"), id = user && await user.id();
+    if (!id) return setSync("Saved in this browser only");
+    refs = { state: db.doc("data/users/" + id + "/state"), notes: db.doc("data/users/" + id + "/notes"), cards: db.doc("data/users/" + id + "/cards") };
+    await pull();
+  } catch { setSync("Saved in this browser only"); }
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { tick(); saveCur(); push(); } else if (Date.now() - lastPull > 3e4) pull();
+});
+
+/* Learning model */
+const GAP = [1, 1, 3, 7, 14, 21];
+const examDay = f => dayOf(S.pref["f" + f]);
+function mark(id, ok, bucket = "q", helped) {
+  const o = S[bucket][id] || [0, 0, 0, 0, 0, 0], sub = bucket === "q" ? Q[id].t.sub : RC[id].sub, t = day();
+  const box = ok ? helped ? Math.min(1, o[0] + 1) : Math.min(5, o[2] ? o[0] + 1 : 2) : 0;
+  let due = t + GAP[box]; const cap = examDay(sub.flk) - 2; if (cap > t && due > cap) due = cap;
+  S[bucket][id] = [box, due, o[2] + 1, o[3] + (ok ? 1 : 0), NOW(), ok ? 1 : 0];
+  S.days[t] = (S.days[t] || 0) + 1; save();
+}
+const seen = q => !!S.q[q.id], due = q => S.q[q.id] && S.q[q.id][1] <= day() && examDay(q.t.sub.flk) >= day(), missed = q => S.q[q.id] && !S.q[q.id][5];
+const val = q => S.q[q.id] ? Math.min(1, S.q[q.id][0] / 3) : 0, sum = (a, f) => a.reduce((x, y) => x + f(y), 0);
+const progress = qs => Math.round(100 * sum(qs, val) / (qs.length || 1));
+const rate = t => S.t[t.id]?.[0] ?? undefined;
+function weakness(t) {
+  const s = t.qs.filter(seen), right = sum(s, q => S.q[q.id][5]); let w = 0;
+  if (rate(t) === 0) w += 2; if (rate(t) === 1) w += 1;
+  if (s.length) w += 2 * (1 - right / s.length);
+  return w >= .9 ? w : 0;
+}
+const weakTopics = () => ALLT.filter(t => examDay(t.sub.flk) >= day()).map(t => [weakness(t), t]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+function streak() { let d = day(), n = 0; if (!S.days[d]) d--; while (S.days[d]) { n++; d--; } return n; }
+const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(), 16777619); return h >>> 0; };
+function shuffle(a, seed = Math.random() * 2 ** 32) {
+  a = [...a]; let x = seed >>> 0;
+  for (let i = a.length - 1; i > 0; i--) { x = (x + 0x6D2B79F5) | 0; let r = Math.imul(x ^ x >>> 15, 1 | x); r = r + Math.imul(r ^ r >>> 7, 61 | r) ^ r; const j = ((r ^ r >>> 14) >>> 0) % (i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+const live = () => ALLQ.filter(q => examDay(q.t.sub.flk) >= day());
+/* Even spread over subjects, so a short set is never all one subject. */
+function spread(qs, n) {
+  const by = {}; for (const q of shuffle(qs)) (by[q.t.sub.id] ||= []).push(q);
+  const out = [], groups = shuffle(Object.values(by));
+  while (out.length < n && groups.some(g => g.length)) for (const g of groups) if (g.length && out.length < n) out.push(g.pop());
+  return out;
+}
+function daily() {
+  const n = S.pref.goal, pool = live(), rev = spread(pool.filter(due), Math.ceil(n / 2)), out = new Set(rev);
+  for (const q of spread(pool.filter(q => !seen(q)), n - out.size)) out.add(q);
+  if (out.size < n) for (const q of spread(pool.filter(q => due(q) && !out.has(q)), n - out.size)) out.add(q);
+  if (out.size < n) for (const q of pool.filter(q => !out.has(q)).sort((a, b) => S.q[a.id][0] - S.q[b.id][0]).slice(0, n - out.size)) out.add(q);
+  return shuffle([...out]);
+}
+
+/* Sessions */
+function start(title, qs, o = {}) {
+  if (!qs.length) return;
+  cur = { title, ids: qs.map(q => q.id), i: 0, ans: {}, time: {}, seed: Math.floor(Math.random() * 1e9), mode: "learn", ...o };
+  last = Date.now(); saveCur(); go("quiz");
+}
+const perm = id => shuffle([0, 1, 2, 3, 4], hash(id + cur.seed));
+let last = Date.now();
+function tick() {
+  const t = Date.now(), d = (t - last) / 1000; last = t;
+  if (!cur || cur.done || view !== "quiz" || cur.mode === "recall") return;
+  const id = cur.ids[cur.i];
+  if (cur.mode === "mock") {
+    cur.left -= d; cur.time[id] = (cur.time[id] || 0) + d;
+    const c = $("#clock"); if (c) c.textContent = clock(cur.left);
+    for (const m of [30, 5]) if (cur.left <= m * 60 && cur.left > m * 60 - 2 && cur.left + d > m * 60) $("#live").textContent = m + " minutes left";
+    if (cur.left <= 0) finish(true);
+  } else if (!(id in cur.ans)) cur.time[id] = Math.min(600, (cur.time[id] || 0) + d);
+}
+setInterval(() => { tick(); if (cur?.mode === "mock" && Math.floor(Date.now() / 1000) % 10 === 0) saveCur(); }, 1000);
+function finish(timeUp) {
+  if (!cur || cur.done) return; cur.done = true; cur.timeUp = !!timeUp; arm = "";
+  if (cur.mode === "mock") {
+    const by = {}; let right = 0, used = 0;
+    for (const id of cur.ids) {
+      const s = Q[id].t.sub.id, ok = cur.ans[id] === 0; by[s] ||= [0, 0]; by[s][1]++; used += cur.time[id] || 0;
+      if (ok) { right++; by[s][0]++; } if (id in cur.ans) mark(id, ok);
+    }
+    if (Object.keys(cur.ans).length) S.mocks.push({ at: NOW(), ses: cur.ses, n: cur.ids.length, right, used: Math.round(used), by, bad: cur.ids.filter(id => cur.ans[id] !== 0) }); save();
+  }
+  saveCur(); rail(); draw(true);
+}
+const mockPool = s => ALLQ.filter(q => q.t.sub.ses.includes(s) && (!q.m || q.m === s));
+/* Each subject gets its share of the paper. Within a subject, least recently seen questions first, spread over its topics. */
+function mock(s, half) {
+  const size = half ? 43 : 85, by = {}, pool = mockPool(s), at = q => S.q[q.id]?.[4] || 0;
+  for (const q of shuffle(pool)) (by[q.t.sub.id] ||= []).push(q);
+  const g = Object.values(by), want = g.map(a => size * a.length / pool.length), take = want.map(Math.floor);
+  let left = size - sum(take, x => x);
+  want.map((w, i) => [w % 1, i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (left > 0) { take[i]++; left--; } });
+  const qs = g.flatMap((a, i) => {
+    const n = {}, turn = new Map();
+    for (const q of a.sort((x, y) => at(x) - at(y))) turn.set(q, n[q.t.id] = (n[q.t.id] || 0) + 1);
+    return a.sort((x, y) => !!at(x) - !!at(y) || turn.get(x) - turn.get(y)).slice(0, take[i]);
+  });
+  start(`Session ${s} mock${half ? ", half length" : ""}`, shuffle(qs), { mode: "mock", ses: s, flags: {}, left: half ? 77 * 60 : 153 * 60 });
+}
+
+/* Quick recall */
+const norm = s => (s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[£,.'’"()]/g, "").replace(/%|\bper cent\b/g, " percent").replace(/&/g, " and ").replace(/-/g, " ").replace(/\b(the|a|an|of)\b/g, " ").replace(/\s+/g, " ").trim() || s.toLowerCase().trim());
+function near(a, b) {
+  if (a === b) return true; const n = Math.min(a.length, b.length);
+  if (/\d/.test(a + b) || n < 6 || Math.abs(a.length - b.length) > 2) return false;
+  let p = [...Array(b.length + 1).keys()];
+  for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); p = c; }
+  return p[b.length] <= (n < 12 ? 1 : 2);
+}
+/* Your own cards: S.c rows are [front, answer, hint, explanation, subject, saved at, deleted]. */
+const MAXC = 300, NOSUB = { id: "", name: "My flashcards", flk: 2 };
+const mine = sub => Object.entries(S.c).filter(([, v]) => !v[6] && (!sub || v[4] === sub)).sort((a, b) => b[1][5] - a[1][5]).map(([id]) => RC[id]);
+function ownCards() {
+  for (const [id, v] of Object.entries(S.c)) if (!v[6]) RC[id] = { id, own: 1, q: esc(v[0]), a: v[1].split(" / ").map(x => x.trim()).filter(Boolean), h: esc(v[2]), x: esc(v[3]), sub: SUB[v[4]] || NOSUB };
+}
+const cardDue = r => !S.r[r.id] || S.r[r.id][1] <= day();
+let edit = "", preset = "";
+const dirty = () => !!edit || ["cq", "ca", "ch", "cx"].some(k => $("#" + k)?.value.trim());
+/* Typed answers. spec is kind@scope: kind all, def or num; scope a subject, a topic or nothing. */
+const KIND = { all: "Flashcards", def: "Quick facts", num: "Numbers and time limits", own: "My flashcards" };
+function typedPool(spec) {
+  const [k, id] = spec.split("@"); if (k === "own") return mine(id);
+  const all = id ? (T[id] || SUB[id]).rc : ALLR.filter(r => examDay(r.sub.flk) >= day());
+  return all.filter(r => k === "all" || (k === "num") === !!r.n);
+}
+function recall(spec) {
+  const rk = r => S.r[r.id] ? (S.r[r.id][1] <= day() ? 0 : 2) : 1;
+  startTyped(spec, shuffle(typedPool(spec)).sort((a, b) => rk(a) - rk(b)).slice(0, 15));
+}
+function startTyped(spec, rs) {
+  if (!rs.length) return; const [k, id] = spec.split("@");
+  cur = { title: KIND[k] + (id ? ": " + (T[id] || SUB[id]).name : ""), ids: rs.map(r => r.id), i: 0, ans: {}, typed: {}, mode: "recall", seed: 1, sub: spec }; saveCur(); go("quiz");
+}
+
+/* Views */
+const row = (a, v, t, sub, end, dis) => `<button class="row" data-a="${a}" data-v="${v}" ${dis ? "disabled style='opacity:.6;cursor:default'" : ""}><span class="t"><b>${t}</b>${sub ? `<span>${sub}</span>` : ""}</span><span class="muted sm">${end}</span>${GO}</button>`;
+const bar = p => `<span class="meter"><i style="width:${p}%;background:var(--accent)"></i></span>`;
+const head = (h, sub = "") => `<header class="head"><h1 tabindex="-1">${h}</h1>${sub ? `<p class="muted">${sub}</p>` : ""}</header>`;
+const resume = () => cur && !cur.done && (Object.keys(cur.ans).length || cur.mode === "mock");
+const V = {
+  home() {
+    const t = day(), n1 = examDay(1) - t, n2 = examDay(2) - t, unseen = live().filter(q => !seen(q)), dues = live().filter(due), done = S.days[t] || 0, weak = weakTopics(), st = streak();
+    const f1u = unseen.filter(q => q.t.sub.flk === 1).length, f2u = unseen.length - f1u;
+    const pace = Math.max(n1 > 2 ? Math.ceil(f1u / (n1 - 2)) : f1u, n2 > 2 ? Math.ceil((f1u + f2u) / (n2 - 2)) : unseen.length);
+    const cd = (n, f) => n < 0 ? "" : `<div><span class="muted">FLK${f}</span><b>${n ? pl(n, "day") : "Today"}</b><span class="muted">${fmt(t + n, { weekday: "long", day: "numeric", month: "long" })}</span></div>`;
+    const cont = ALLT.filter(x => examDay(x.sub.flk) >= t).find(x => rate(x) === undefined);
+    return head(fmt(t, { weekday: "long", day: "numeric", month: "long" }), `${progress(ALLQ)}% secure overall${st ? ` · ${st}-day streak` : ""}`) +
+    `<div class="col"><section class="card"><h2 class="sr">Exam countdown</h2><div class="count">${cd(n1, 1)}${cd(n2, 2)}${n2 < 0 ? "<p>Both sittings have passed. You can change the dates on the Progress page.</p>" : ""}</div>
+    ${unseen.length ? `<p style="margin-bottom:14px">${pl(unseen.length, "question")} you haven't tried yet. About <b>${pace} new ones a day</b> gets through them with two days to spare before each paper.</p>` : ""}
+    <div class="acts">${resume() ? `<button class="btn p" data-a="go" data-v="quiz">Resume ${esc(cur.title)}</button>` : ""}<button class="btn ${resume() ? "" : "p"}" data-a="daily">Start today's ${S.pref.goal}</button><button class="btn" data-a="go" data-v="mock">Mock exams</button></div></section>
+    <div class="grid"><div class="col"><section class="card"><div class="split"><h2>Today</h2><span class="muted sm">${pl(done, "answer")} so far</span></div>
+    ${row("daily", "", "Daily " + S.pref.goal, "Reviews first, then new questions from every subject", done >= S.pref.goal ? "Done" : "To do")}
+    ${row("due", "", "Review due", "Questions timed to come back today", dues.length + " due", !dues.length)}
+    ${cont ? row("go", "topic-" + cont.id, "Continue the notes", esc(cont.sub.name) + ": " + cont.name, ALLT.filter(x => rate(x) === undefined).length + " unrated") : ""}
+    ${row("recall", "def@", "Quick facts", "Flashcards: type the answer, then check it", "15")}${row("recall", "num@", "Numbers and time limits", "Flashcards on deadlines, thresholds and majorities", "15")}${row("go", "cards", "My flashcards", "Make your own cards and test yourself", mine().length || "")}</section>
+    <section class="card"><h2>Weak topics</h2>${weak.length ? weak.slice(0, 5).map(topicRow).join("") + `<div class="acts" style="margin-top:10px"><button class="btn" data-a="weak">Quiz my weak topics</button></div>` : `<p class="muted" style="margin-top:8px">Topics collect here when you rate them Shaky or Not yet, or miss their questions.</p>`}</section></div>
+    <section class="card"><h2>Progress</h2>${[1, 2].map(f => `<h3 style="margin:14px 0 2px">FLK${f}</h3>` + SUBS.filter(s => s.flk === f).map(progRow).join("")).join("")}</section></div></div>${foot0}`;
+  },
+  subject() {
+    const s = SUB[arg]; if (!s) return V.home();
+    return head(esc(s.name), `FLK${s.flk} · mock session ${s.ses.join(" and ")} · ${progress(s.qs)}% secure`) +
+    `<div class="col"><div class="acts"><button class="btn p" data-a="subquiz" data-v="${s.id}">Quiz this subject</button><button class="btn" data-a="recall" data-v="def@${s.id}">Quick facts · ${typedPool("def@" + s.id).length}</button><button class="btn" data-a="recall" data-v="num@${s.id}">Numbers · ${typedPool("num@" + s.id).length}</button>${mine(s.id).length ? `<button class="btn" data-a="recall" data-v="own@${s.id}">My cards · ${mine(s.id).length}</button>` : ""}</div><section class="card"><h2>Topics</h2>${s.topics.map(topicRow).join("")}</section></div>`;
+  },
+  topic() {
+    const t = T[arg]; if (!t) return V.home(); const s = t.sub, p = s.topics[t.i - 1], n = s.topics[t.i + 1], r = rate(t);
+    return `<div class="acts" style="margin-bottom:14px"><button class="btn" data-a="go" data-v="subject-${s.id}">${ic("M15 5l-7 7 7 7")}${esc(s.name)}</button>${cur && Object.keys(cur.ans).length && cur.mode !== "mock" ? `<button class="btn" data-a="go" data-v="quiz">Back to the quiz</button>` : ""}</div>` + head(t.name, `Topic ${t.i + 1} of ${s.topics.length} · ${pl(t.qs.length, "question")}, ${t.qs.filter(seen).length} tried · ${pl(t.rc.length, "flashcard")}, ${t.rc.filter(r => S.r[r.id]).length} tried`) +
+    `<div class="col" style="max-width:860px"><article class="card notes">${t.html}</article>
+    <section class="card stack"><div><h2 style="margin-bottom:10px">How well do you know this?</h2><div class="seg">${["Not yet", "Shaky", "Confident"].map((l, i) => `<button class="r${i}" data-a="rate" data-v="${i}" aria-pressed="${r === i}">${l}</button>`).join("")}</div></div>
+    <div class="acts"><button class="btn p" data-a="topicquiz" data-v="${t.id}">Quiz this topic · ${t.qs.length}</button><button class="btn" data-a="recall" data-v="all@${t.id}">Flashcards · ${t.rc.length}</button><button class="btn" data-a="newcard" data-v="${s.id}">Make a flashcard</button>${n ? `<button class="btn" data-a="go" data-v="topic-${n.id}">Next: ${n.name}</button>` : p ? `<button class="btn" data-a="go" data-v="subject-${s.id}">Back to all topics</button>` : ""}</div></section>
+    <section class="card"><label class="l" for="mynote">My notes</label><textarea id="mynote" maxlength="1200" placeholder="Anything you want to remember about this topic">${esc(S.n[t.id]?.[0] || "")}</textarea></section></div>`;
+  },
+  practise() {
+    const pool = buildPool(), chip = (k, v, l, on) => `<button data-a="${k}" data-v="${v}" aria-pressed="${on}">${l}</button>`;
+    return head("Practise", "Every question has an explanation, and questions you miss come back sooner.") +
+    `<div class="col"><section class="card">${row("daily", "", "Daily " + S.pref.goal, "Reviews first, then new questions from every subject", "")}${row("due", "", "Review due", "Questions timed to come back today", live().filter(due).length + " due", !live().some(due))}${row("weak", "", "Weak topics", "Up to 20 from the topics you find hardest", weakTopics().length + " topics", !weakTopics().length)}${row("recall", "def@", "Quick facts", "Flashcards: type the answer, then check it", "15")}${row("recall", "num@", "Numbers and time limits", "Flashcards on deadlines, thresholds and majorities", "15")}${row("go", "cards", "My flashcards", "Make your own cards and test yourself", mine().length || "")}</section>
+    <section class="card stack"><h2>Build a quiz</h2>
+    <div><p class="l" style="font-weight:600;margin-bottom:6px">Subjects <span class="muted sm">(none picked means all)</span></p><div class="seg">${SUBS.map(s => chip("bsub", s.id, esc(s.name), build.subs.includes(s.id))).join("")}</div></div>
+    <div><p style="font-weight:600;margin-bottom:6px">Questions</p><div class="seg">${[["all", "All"], ["new", "Not tried"], ["missed", "Missed last time"], ["ethics", "Ethics"]].map(([v, l]) => chip("bwhat", v, l, build.what === v)).join("")}</div></div>
+    <div><p style="font-weight:600;margin-bottom:6px">How many</p><div class="seg">${[10, 20, 40, 0].map(n => chip("bn", n, n || "All of them", build.n === n)).join("")}</div></div>
+    <div class="acts"><button class="btn p" data-a="build" ${pool.length ? "" : "disabled"}>${pool.length ? "Start " + pl(build.n ? Math.min(build.n, pool.length) : pool.length, "question") : "No questions match"}</button></div></section></div>`;
+  },
+  cards() {
+    const all = mine(), dues = all.filter(cardDue).length, e = edit && S.c[edit] || ["", "", "", "", preset], f = (k, l, v, max, more, ph = "") => `<div><label class="l" for="${k}">${l}</label><input class="field" id="${k}" maxlength="${max}" autocomplete="off" value="${esc(v)}" placeholder="${ph}" ${more}></div>`;
+    return head("Flashcards", "Read the card, type the answer, then check it against the right one.") + `<div class="col" style="max-width:860px">
+    <section class="card"><h2>Decks</h2>${row("recall", "def@", "Quick facts", "Who, what, where and when, from every subject", typedPool("def@").length)}${row("recall", "num@", "Numbers and time limits", "Deadlines, thresholds and majorities", typedPool("num@").length)}${row("recall", "own@", "My flashcards", all.length ? `${dues} to practise today` : "Cards you make below appear here", all.length, !all.length)}</section>
+    <section class="card"><form id="cform" class="stack"><h2 id="cformh" tabindex="-1">${edit ? "Edit flashcard" : "Make a flashcard"}</h2>
+      <div><label class="l" for="cq">Front</label><textarea id="cq" maxlength="240" required placeholder="The question or prompt" style="min-height:76px">${esc(e[0])}</textarea></div>
+      <div>${f("ca", "Answer", e[1], 120, 'required aria-describedby="cahelp"').slice(5, -6)}<p class="muted sm" id="cahelp" style="margin-top:6px">Accept more than one wording by putting " / " between them, like: seller's solicitor / seller</p></div>
+      ${f("ch", 'Hint <span class="muted sm">(optional)</span>', e[2], 160, "")}
+      ${f("cx", 'Explanation <span class="muted sm">(optional, shown after you answer)</span>', e[3], 300, "")}
+      <div><label class="l" for="cs">Subject</label><select class="field" id="cs"><option value="">No subject</option>${SUBS.map(s => `<option value="${s.id}" ${e[4] === s.id ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</select></div>
+      <p id="cerr" role="alert" style="color:var(--bad)" hidden></p>
+      <div class="acts"><button class="btn p" type="submit">${edit ? "Save changes" : "Add card"}</button>${edit ? `<button class="btn" type="button" data-a="canceledit">Cancel</button>` : ""}</div></form></section>
+    <section class="card"><h2>My cards${all.length ? ` · ${all.length}` : ""}</h2>${all.map(r => `<div class="mycard"><div><b>${r.q}</b><p>${esc(r.a.join(" / "))}</p><p class="muted sm">${r.sub.id ? esc(r.sub.name) : "No subject"}${S.r[r.id] ? ` · ${S.r[r.id][5] ? "right" : "missed"} last time` : " · not tried yet"}</p></div><div class="acts"><button class="btn" data-a="editcard" data-v="${r.id}" aria-label="Edit ${r.q}">Edit</button><button class="btn" data-a="delcard" data-v="${r.id}" ${arm === r.id ? 'style="background:var(--bad-bg);color:var(--bad)"' : `aria-label="Delete ${r.q}"`}>${arm === r.id ? "Press again to delete" : "Delete"}</button></div></div>`).join("") || `<p class="muted" style="margin-top:8px">You haven't made any yet.</p>`}</section></div>`;
+  },
+  mock() {
+    return head("Mock exams", "January 2027 format: two sessions for each paper, 85 questions in 2 hours 33 minutes.") +
+    `<div class="col">${cur?.mode === "mock" && !cur.done ? `<section class="card split"><div><h2>${esc(cur.title)}</h2><p class="muted">Paused with ${clock(cur.left)} left</p></div><button class="btn p" data-a="go" data-v="quiz">Resume</button></section>` : ""}
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))">${[1, 2, 3, 4].map(s => { const p = mockPool(s), u = p.filter(q => !seen(q)).length, m = S.mocks.filter(m => m.ses === s).at(-1); return `<section class="card stack" style="align-content:start"><div><p class="muted">FLK${s < 3 ? 1 : 2}</p><h2>Session ${s}</h2><p>${SES[s]}</p></div><p class="muted sm">${u} of ${p.length} questions still new to you${m ? ` · last score ${pc(m.right, m.n)}%` : ""}</p><div class="acts"><button class="btn p" data-a="mock" data-v="${s}">Full session</button><button class="btn" data-a="half" data-v="${s}">Half, 77 min</button></div></section>`; }).join("")}</div>
+    <section class="card"><h2>Before you start</h2><div class="notes" style="margin-top:10px"><ul><li>Each mock picks 85 questions from about 150 for that session, taking ones you have not tried first. A mock tells you most when at least 85 are still new, so sit one before you have quizzed everything.</li><li>That is about 108 seconds a question. Flag anything slow and move on.</li><li>No marks are taken off for a wrong answer, so answer everything.</li><li>If you leave, the clock pauses. Starting another quiz replaces the one in progress.</li></ul></div></section>
+    ${S.mocks.length ? `<section class="card"><h2>Past mocks</h2>${mockRows()}</section>` : ""}</div>`;
+  },
+  progress() {
+    const tried = ALLQ.filter(seen), att = sum(tried, q => S.q[q.id][2]), ok = sum(tried, q => S.q[q.id][3]), sel = (k, l) => `<div><label class="l" for="${k}">${l}</label><select class="field" id="${k}">${DATES[k].map(d => `<option value="${d}" ${S.pref[k] === d ? "selected" : ""}>${fmt(dayOf(d), { weekday: "short", day: "numeric", month: "short" })}</option>`).join("")}</select></div>`;
+    return head("Progress") + `<div class="col"><section class="card"><div class="count" style="margin:0"><div><span class="muted">Questions tried</span><b>${tried.length}</b><span class="muted">of ${ALLQ.length}</span></div><div><span class="muted">Right</span><b>${att ? pc(ok, att) + "%" : "–"}</b><span class="muted">of ${pl(att, "attempt")}</span></div><div><span class="muted">Secure</span><b>${ALLQ.filter(q => val(q) === 1).length}</b><span class="muted">right at least twice running</span></div><div><span class="muted">Flashcards</span><b>${ALLR.filter(r => S.r[r.id]).length}</b><span class="muted">of ${ALLR.length} tried, ${ALLR.filter(r => S.r[r.id]?.[5]).length} right last time</span></div></div></section>
+    <div class="grid"><section class="card"><h2>By subject</h2>${[1, 2].map(f => `<h3 style="margin:14px 0 2px">FLK${f}</h3>` + SUBS.filter(s => s.flk === f).map(progRow).join("")).join("")}</section>
+    <div class="col"><section class="card"><h2>Weak topics</h2>${weakTopics().slice(0, 10).map(topicRow).join("") || `<p class="muted" style="margin-top:8px">None yet.</p>`}</section>
+    ${S.mocks.length ? `<section class="card"><h2>Past mocks</h2>${mockRows()}</section>` : ""}
+    <section class="card stack"><h2>Settings</h2><div class="acts" style="gap:14px">${sel("f1", "FLK1 date")}${sel("f2", "FLK2 date")}<div><label class="l" for="goal">Questions a day</label><select class="field" id="goal">${[10, 20, 30, 40].map(n => `<option ${S.pref.goal === n ? "selected" : ""}>${n}</option>`).join("")}</select></div></div>
+    <div><button class="btn" data-a="wipe" ${arm === "wipe" ? 'style="background:var(--bad-bg);color:var(--bad)"' : ""}>${arm === "wipe" ? "Press again to erase all progress and notes (your own cards stay)" : "Erase my progress"}</button></div></section></div></div></div>${foot0}`;
+  },
+  search() {
+    const w = term.toLowerCase().split(/\s+/).filter(Boolean), hit = s => w.every(x => s.includes(x));
+    const tp = ALLT.filter(t => hit(t.txt ||= (t.name + " " + t.sub.name + " " + plain(t.html)).toLowerCase())).sort((a, b) => hit(b.name.toLowerCase()) - hit(a.name.toLowerCase())), qs = ALLQ.filter(q => hit(q.txt ||= plain([q.s, ...q.o, q.x].join(" ")).toLowerCase()));
+    return head(`Results for "${esc(term)}"`, `${pl(tp.length, "topic")} and ${pl(qs.length, "question")}`) + `<div class="col">${tp.length ? `<section class="card"><h2>Notes</h2>${tp.map(topicRow).join("")}</section>` : ""}${qs.length ? `<section class="card"><h2>Questions</h2>${qs.slice(0, 30).map(q => row("one", q.id, esc(plain(q.s).slice(0, 110)) + (q.s.length > 110 ? "…" : ""), esc(q.t.sub.name) + ": " + q.t.name, "")).join("")}${qs.length > 30 ? `<p class="muted" style="margin-top:8px">Showing the first 30. Add another word to narrow it.</p>` : ""}</section>` : ""}${tp.length + qs.length ? "" : `<section class="card"><p>Nothing matches. Try a shorter word.</p></section>`}</div>`;
+  },
+  quiz() {
+    if (!cur) return V.practise();
+    if (cur.done) return cur.mode === "mock" ? mockResult() : result();
+    if (cur.mode === "recall") return recallQ();
+    const id = cur.ids[cur.i], q = Q[id], isMock = cur.mode === "mock", a = cur.ans[id], shown = !isMock && a !== undefined, n = cur.ids.length, ac = Object.keys(cur.ans).length;
+    return `<div class="quiz"><div class="qtop"><h1 style="font-size:20px;flex:1" tabindex="-1">${esc(cur.title)}</h1>${isMock ? `<span class="num" id="clock" role="timer" style="font-size:20px;font-weight:600">${clock(cur.left)}</span>` : ""}<button class="btn" data-a="${isMock ? "pause" : "end"}">${isMock ? "Pause" : ac ? "Finish now" : "Leave"}</button></div>
+    <div class="meter" style="margin-bottom:14px"><i style="width:${100 * (isMock ? ac : cur.i + (shown ? 1 : 0)) / n}%;background:var(--accent)"></i></div>
+    <section class="card"><p class="muted sm" style="margin-bottom:10px">Question <span class="num">${cur.i + 1}</span> of <span class="num">${n}</span>${isMock ? "" : ` · ${esc(q.t.sub.name)}`}${q.e && !isMock ? " · Ethics" : ""}</p><p class="stem" id="stem" tabindex="-1">${q.s}</p>${options(q, a, shown, !isMock)}
+    ${shown ? why(q, a) : ""}
+    <div class="acts" style="margin-top:18px"><button class="btn" data-a="prev" ${cur.i ? "" : "disabled"}>Back</button>${isMock ? `<button class="btn" data-a="flag" aria-pressed="${!!cur.flags[id]}">${cur.flags[id] ? "Remove flag" : "Flag"}</button>` : ""}<button class="btn ${shown || isMock ? "p" : ""}" data-a="next" ${!shown && !isMock || isMock && cur.i === n - 1 ? "disabled" : ""}>${!isMock && ac === n && cur.i === n - 1 ? "See results" : "Next"}</button>${shown && a === 0 && S.q[id]?.[0] > 1 && !cur.g?.[id] ? `<button class="btn" data-a="guess">I guessed</button>` : cur.g?.[id] ? `<span class="muted sm" style="align-self:center">It will come back tomorrow</span>` : ""}</div></section>
+    ${isMock ? `<section class="card stack" style="margin-top:16px"><div class="split"><h2>All questions</h2><span class="muted sm">${ac} answered · ${Object.values(cur.flags).filter(Boolean).length} flagged</span></div><div class="nav">${cur.ids.map((x, i) => `<button data-a="jump" data-v="${i}" class="num ${x in cur.ans ? "a" : ""} ${cur.flags[x] ? "f" : ""}" ${i === cur.i ? 'aria-current="true"' : ""} aria-label="Question ${i + 1}, ${x in cur.ans ? "answered" : "not answered"}${cur.flags[x] ? ", flagged" : ""}">${i + 1}</button>`).join("")}</div><div><button class="btn" data-a="finish" ${arm === "finish" ? 'style="background:var(--warn-bg);color:var(--warn)"' : ""}>${arm === "finish" ? (n - ac ? `${n - ac} unanswered. Press again to finish` : "Press again to finish") : "Finish and mark"}</button></div></section>` : ""}</div>`;
+  }
+};
+const foot0 = `<p class="foot">The notes and questions state the law of England and Wales as at 11 September 2026, the cut-off for the January 2027 sitting. They were written for this app by Claude, not by the SRA, and no lawyer has checked them. If something looks wrong or surprising, check it against your course materials.</p>`;
+const LBL = ["Not yet", "Shaky", "Confident"], CLS = ["bad", "warn", "ok"];
+const topicRow = t => { const r = rate(t), n = t.qs.filter(seen).length; return row("go", "topic-" + t.id, t.name, (view === "subject" ? "" : esc(t.sub.name) + " · ") + `${n} of ${t.qs.length} questions tried`, r === undefined ? "" : `<span class="tag ${CLS[r]}">${LBL[r]}</span>`); };
+const progRow = s => `<button class="prog" data-a="go" data-v="subject-${s.id}"><span>${esc(s.name)}</span>${bar(progress(s.qs))}<span class="num">${progress(s.qs)}%</span></button>`;
+const mockRows = () => S.mocks.map((m, i) => row("oldmock", i, `Session ${m.ses}${m.n < 85 ? ", half length" : ""}`, fmt(day(new Date(m.at * 1000)), { day: "numeric", month: "long" }) + ` · ${m.right} of ${m.n}`, pc(m.right, m.n) + "%")).reverse().join("");
+const options = (q, a, shown) => `<div class="opts">${perm(q.id).map((o, k) => { const c = shown ? o === 0 ? "ok" : o === a ? "bad" : "" : ""; return `<button class="opt ${c}" data-a="pick" data-v="${o}" ${shown ? "disabled" : `aria-pressed="${a === o}"`}><span class="k">${"ABCDE"[k]}</span><span class="o">${q.o[o]}</span>${c ? `<em>${o === 0 ? (a === 0 ? "Right" : "Answer") : "Your pick"}</em>` : ""}</button>`; }).join("")}</div>`;
+const why = q => `<div class="why"><p>${q.x}</p><p><button data-a="peek" data-v="${q.t.id}" style="color:var(--accent);text-decoration:underline;min-height:44px">Read the notes on ${q.t.name}</button></p></div>`;
+const reviewList = (ids, label) => ids.length ? `<section class="card"><h2>${label}</h2>${ids.map(id => { const q = Q[id], a = cur.ans[id]; return `<details style="border-top:1px solid var(--line);padding:4px 0"><summary style="cursor:pointer;padding:12px 0;min-height:44px"><span class="tag ${a === 0 ? "ok" : a === undefined ? "" : "bad"}">${a === 0 ? "Right" : a === undefined ? "No answer" : "Wrong"}</span>${cur.flags?.[id] ? ' <span class="tag warn">Flagged</span>' : ""} ${q.s}</summary>${options(q, a, true)}${why(q)}</details>`; }).join("")}</section>` : "";
+function result() {
+  const ids = cur.ids.filter(id => id in cur.ans), rec = cur.mode === "recall", ok = ids.filter(id => rec ? cur.ans[id] : cur.ans[id] === 0), bad = ids.filter(id => !ok.includes(id)), secs = sum(ids, id => cur.time?.[id] || 0) / (ids.length || 1);
+  return head(`${ok.length} of ${ids.length} right`, esc(cur.title) + (rec ? "" : ` · ${Math.round(secs)} seconds a question on average (the exam allows about 108)`)) + `<div class="col quiz"><div class="acts">${bad.length ? `<button class="btn p" data-a="redo">Go again on the ${bad.length} you missed</button>` : ""}<button class="btn ${bad.length ? "" : "p"}" data-a="${rec ? "recall" : "go"}" data-v="${rec ? cur.sub : "home"}">${rec ? (typedPool(cur.sub).length > 15 ? "Another 15" : "Go again on all of them") : "Home"}</button></div>
+  ${rec ? (bad.length ? `<section class="card"><h2>To learn</h2>${bad.map(id => `<p style="padding:12px 0;border-top:1px solid var(--line)"><b>${RC[id].q}</b><br><b>${esc(RC[id].a[0])}.</b> ${note(RC[id])}</p>`).join("")}</section>` : "") : reviewList(bad, "Missed") + reviewList(ok, "Right")}</div>`;
+}
+function bySub(by) { return Object.entries(by).map(([s, [r, n]]) => `<div class="prog"><span>${esc(SUB[s].name)}</span>${bar(pc(r, n))}<span class="num">${r}/${n}</span></div>`).join(""); }
+function mockResult() {
+  const m = S.mocks.at(-1), bad = cur.ids.filter(id => cur.ans[id] !== 0), ok = cur.ids.filter(id => cur.ans[id] === 0), slow = [...cur.ids].sort((a, b) => (cur.time[b] || 0) - (cur.time[a] || 0)).slice(0, 5).filter(id => cur.time[id] > 150), right = ok.length, by = {};
+  for (const id of cur.ids) { const s = Q[id].t.sub.id; by[s] ||= [0, 0]; by[s][1]++; if (cur.ans[id] === 0) by[s][0]++; }
+  const used = sum(cur.ids, id => cur.time[id] || 0);
+  return head(`${pc(right, cur.ids.length)}%`, `${esc(cur.title)} · ${right} of ${cur.ids.length} right in ${clock(used)}${cur.timeUp ? " · time ran out" : ""}`) + `<div class="col quiz"><p>The SRA sets the pass mark for each sitting and scales it, so use this score to compare your own mocks, not to predict a pass.</p><div class="acts">${bad.length ? `<button class="btn p" data-a="redo">Practise the ${bad.length} you missed</button>` : ""}<button class="btn" data-a="go" data-v="mock">All mocks</button></div><section class="card"><h2>By subject</h2>${bySub(by)}</section>
+  ${slow.length ? `<section class="card"><h2>Slowest questions</h2>${slow.map(id => row("one", id, esc(plain(Q[id].s).slice(0, 90)) + "…", esc(Q[id].t.sub.name), clock(cur.time[id]))).join("")}</section>` : ""}${reviewList(bad, "To review")}${reviewList(ok, "Right")}</div>`;
+}
+function recallQ() {
+  const id = cur.ids[cur.i], r = RC[id], a = cur.ans[id], shown = a !== undefined, n = cur.ids.length, v = cur.typed[id] || "", ans = esc(r.a[0][0].toUpperCase() + r.a[0].slice(1));
+  const reply = !shown ? "" : `<div class="why" style="background:var(--${a ? "ok" : "bad"}-bg)"><p><b>${a ? (points1(r, v) ? "Right." : "Marked right by you.") + (norm(v) === norm(r.a[0]) ? "" : ` ${ans}.`) : `The answer is ${esc(r.a[0])}.`}</b> ${note(r)}</p></div>`;
+  return `<div class="quiz"><div class="qtop"><h1 style="font-size:20px;flex:1" tabindex="-1">${esc(cur.title)}</h1><button class="btn" data-a="end">${Object.keys(cur.ans).length ? "Finish now" : "Leave"}</button></div><div class="meter" style="margin-bottom:14px"><i style="width:${100 * (cur.i + (shown ? 1 : 0)) / n}%;background:var(--accent)"></i></div>
+  <section class="card"><p class="muted sm" style="margin-bottom:10px"><span class="num">${cur.i + 1}</span> of <span class="num">${n}</span> · ${esc(r.sub.name)}</p><form id="rform"><label class="stem" style="display:block" for="ranswer">${r.q}</label><input class="field" id="ranswer" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" value="${esc(v)}" ${shown ? "readonly" : ""} placeholder="Type your answer">
+  ${r.h ? `<p class="why" id="hint" ${cur.hint?.[id] ? "" : "hidden"}><span><b>Hint.</b> ${r.h}</span></p>` : ""}
+  ${reply}
+  ${shown && r.t ? `<p><button type="button" data-a="peek" data-v="${r.t}" style="color:var(--accent);text-decoration:underline;min-height:44px">Read the notes on ${T[r.t].name}</button></p>` : ""}
+  <div class="acts" style="margin-top:16px"><button class="btn p" type="submit">${shown ? cur.i === n - 1 ? "See results" : "Next" : "Check"}</button>${shown ? v.trim() && !cur.g?.[id] ? a ? r.own ? `<button class="btn" type="button" data-a="iwas" data-v="0">Mark as missed</button>` : "" : `<button class="btn" type="button" data-a="iwas" data-v="1">I was right</button>` : "" : `${r.h && !cur.hint?.[id] ? `<button class="btn" type="button" data-a="hint">Hint</button>` : ""}<button class="btn" type="button" data-a="dunno">I don't know</button>`}</div></form></section></div>`;
+}
+const note = r => !r.x ? "" : norm(plain(r.x)) === norm(r.a[0]) ? "" : r.x;
+/* Facts also accept the answer inside a short sentence ("it's the seller's solicitor"), but not one that hedges or negates. */
+const points1 = (r, v) => {
+  const n = norm(v), w = n.split(" "); if (!n) return false;
+  return r.a.some(x => {
+    const a = norm(x); if (a && near(n, a)) return true;
+    if (r.own) { /* A longer answer you wrote yourself needs most of its main words, and all of its numbers. */
+      const key = a.split(" ").filter(z => z.length > 3 || /\d/.test(z)), no = s => /\b(not|no|never|cannot|cant|isnt|doesnt|without)\b/.test(s);
+      if (key.length > 3) return no(a) === no(n) && key.filter(z => /\d/.test(z)).every(z => w.includes(z)) && key.filter(z => w.some(y => near(y, z))).length >= key.length * .75;
+    }
+    if (a === "yes" || a === "no") return w[0] === a && w.length < 25;
+    if (r.n || /\d/.test(a) || a.length < 4 || !(" " + n + " ").includes(" " + a + " ")) return false;
+    const rest = (" " + n + " ").replace(" " + a + " ", " ").trim().split(" ");
+    return rest.length <= 5 && !rest.some(z => /^(not|no|never|or|and|nor|isnt|arent|dont|doesnt|cant|neither|without|unless|non|involuntary)$/.test(z));
+  });
+};
+const buildPool = () => ALLQ.filter(q => (!build.subs.length || build.subs.includes(q.t.sub.id)) && (build.what === "all" || build.what === "new" && !seen(q) || build.what === "missed" && missed(q) || build.what === "ethics" && (q.e || ["ls-sra", "ls-conduct"].includes(q.t.id))));
+
+function rail() {
+  $("#tabs").innerHTML = [["home", "Home"], ["practise", "Practise"], ["cards", "Flashcards"], ["mock", "Mocks"], ["progress", "Progress"]].map(([v, l]) => `<button data-a="go" data-v="${v}" ${view === v ? 'aria-current="page"' : ""}>${l}</button>`).join("");
+  const on = view === "subject" ? arg : view === "topic" ? T[arg]?.sub.id : "";
+  const y = $("#rlist").scrollTop;
+  $("#rlist").innerHTML = [1, 2].map(f => `<h3>FLK${f}</h3>` + SUBS.filter(s => s.flk === f).map(s => `<button data-a="go" data-v="subject-${s.id}" ${on === s.id ? 'aria-current="page"' : ""}><span>${esc(s.name)}</span><span class="ring" style="--p:${progress(s.qs)}" role="img" aria-label="${progress(s.qs)}% secure"></span></button>`).join("")).join("");
+  $("#rlist").scrollTop = y; foot();
+}
+function foot() { const p = progress(ALLQ); $("#rfoot").innerHTML = `<div class="split" style="margin-bottom:6px"><span>Overall</span><span class="num">${p}%</span></div>${bar(p)}<p class="muted sm" style="margin-top:8px">${sync}</p>`; }
+function draw(top) {
+  main.innerHTML = V[view] ? V[view]() : V.home();
+  if (top) { scrollTo(0, 0); }
+}
+function route(first) {
+  const h = decodeURIComponent(location.hash.slice(1)) || "home", m = h.match(/^(subject|topic)-(.+)$/);
+  tick(); view = m ? m[1] : V[h] ? h : "home"; arg = m ? m[2] : ""; last = Date.now(); arm = ""; if (view !== "cards") edit = "";
+  if (view === "search" && !term) view = "home";
+  if (view !== "search" && term) { term = ""; $("#find").value = ""; }
+  menu(false); rail(); draw(true); if (!first) focusTop();
+}
+const focusTop = () => (view === "quiz" ? $("#ranswer") || $("#stem") || $("h1") : main.querySelector("h1"))?.focus({ preventScroll: true });
+function go(v) { if (location.hash === "#" + v) route(); else location.hash = v; }
+function menu(o) { navOpen = o; $("#rail").classList.toggle("open", o); $("#menu").setAttribute("aria-expanded", o); document.body.style.overflow = o ? "hidden" : ""; }
+function step(d) {
+  const n = cur.ids.length;
+  if (d > 0 && cur.i === n - 1) { if (cur.mode !== "mock") finish(); return; }
+  tick(); cur.i = Math.max(0, Math.min(n - 1, cur.i + d)); arm = ""; saveCur(); draw(true); focusTop();
+}
+function pick(o) {
+  const id = cur.ids[cur.i];
+  if (cur.mode === "mock") { tick(); if (cur.ans[id] === o) delete cur.ans[id]; else cur.ans[id] = o; saveCur(); draw(); main.querySelector(`[data-a=pick][data-v="${o}"]`)?.focus({ preventScroll: true }); return; }
+  if (id in cur.ans) return; tick(); cur.ans[id] = o; mark(id, o === 0); saveCur(); draw(); rail();
+  $("#live").textContent = o === 0 ? "Right" : "Wrong. " + plain(Q[id].x); main.querySelector("[data-a=next]")?.focus({ preventScroll: true });
+}
+function check(skip) {
+  const id = cur.ids[cur.i], v = $("#ranswer").value; if (!v.trim() && !skip) return;
+  const r = RC[id], ok = !skip && points1(r, v); cur.typed[id] = skip ? "" : v; cur.ans[id] = ok; mark(id, ok, "r", cur.hint?.[id]); saveCur(); draw(); $("#live").textContent = (ok ? "Right. " : "") + "The answer is " + r.a[0] + ". " + plain(note(r)); $("#rform [type=submit]").focus({ preventScroll: true });
+}
+function saveCard() {
+  const g = k => $("#" + k).value.trim(), q = g("cq"), a = g("ca"), err = m => { const e = $("#cerr"); e.textContent = m; e.hidden = false; };
+  if (!q || !norm(a.split(" / ")[0])) return err("Fill in the front and the answer.");
+  if (!edit && mine().length >= MAXC) return err(`You have ${MAXC} cards, which is the most this can hold. Delete one to add another.`);
+  const was = edit, id = edit || "c-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  S.c[id] = [q, a, g("ch"), g("cx"), g("cs"), Math.max(NOW(), (S.c[id]?.[5] || 0) + 1)]; preset = g("cs"); edit = ""; arm = ""; ownCards(); save(); draw();
+  $("#live").textContent = was ? "Changes saved" : "Card added"; $("#cq").focus({ preventScroll: !!was }); if (was) $("#cformh").scrollIntoView({ block: "start" });
+}
+const A = {
+  newcard: v => { edit = ""; preset = v; go("cards"); setTimeout(() => { $("#cq")?.focus({ preventScroll: true }); $("#cformh")?.scrollIntoView({ block: "start" }); }, 60); },
+  editcard: v => { edit = v; arm = ""; draw(); $("#cformh").scrollIntoView({ block: "start" }); $("#cq").focus({ preventScroll: true }); },
+  canceledit: () => { edit = ""; draw(); $("#cformh").focus(); },
+  delcard: v => {
+    if (arm !== v) { const d = ["cq", "ca", "ch", "cx", "cs"].map(k => $("#" + k).value); arm = v; draw(); ["cq", "ca", "ch", "cx", "cs"].forEach((k, i) => $("#" + k).value = d[i]); main.querySelector(`[data-a=delcard][data-v="${v}"]`).focus({ preventScroll: true }); return; }
+    const d = ["cq", "ca", "ch", "cx", "cs"].map(k => $("#" + k).value), mineEdit = edit === v;
+    S.c[v] = ["", "", "", "", "", Math.max(NOW(), S.c[v][5] + 1), 1]; delete S.r[v]; if (cur?.ids?.includes(v)) { cur = null; saveCur(); } if (mineEdit) edit = ""; arm = ""; save(); draw();
+    if (!mineEdit) ["cq", "ca", "ch", "cx", "cs"].forEach((k, i) => $("#" + k).value = d[i]); $("#live").textContent = "Card deleted"; $("#cformh").focus({ preventScroll: true });
+  },
+  hint: () => { const id = cur.ids[cur.i]; (cur.hint ||= {})[id] = 1; saveCur(); $("#hint").hidden = false; main.querySelector("[data-a=hint]").remove(); $("#live").textContent = "Hint: " + plain(RC[id].h); $("#ranswer").focus({ preventScroll: true }); },
+  go, menu: () => menu(!navOpen), daily: () => start("Daily " + S.pref.goal, daily()), due: () => start("Review due", shuffle(live().filter(due)).slice(0, 40)),
+  weak: () => start("Weak topics", shuffle(weakTopics().slice(0, 10).flatMap(t => t.qs)).sort((a, b) => val(a) - val(b)).slice(0, 20)),
+  recall: v => recall(v), subquiz: v => start(SUB[v].name, shuffle(SUB[v].qs).sort((a, b) => val(a) - val(b)).slice(0, 20)), topicquiz: v => start(T[v].name, shuffle(T[v].qs)),
+  one: v => start("One question", [Q[v]]), mock: v => mock(+v), half: v => mock(+v, true),
+  rate: v => { S.t[arg] = [rate(T[arg]) === +v ? null : +v, NOW()]; if (S.t[arg][0] === null) S.t[arg] = [undefined, NOW()]; save(); main.querySelectorAll("[data-a=rate]").forEach(b => b.setAttribute("aria-pressed", rate(T[arg]) === +b.dataset.v)); },
+  bsub: v => { build.subs = build.subs.includes(v) ? build.subs.filter(x => x !== v) : [...build.subs, v]; keep("bsub", v); }, bwhat: v => { build.what = v; keep("bwhat", v); }, bn: v => { build.n = +v; keep("bn", v); },
+  build: () => { const p = buildPool(); start("Custom quiz", build.n ? spread(p, build.n) : shuffle(p)); },
+  pick: v => pick(+v), next: () => step(1), prev: () => step(-1), jump: v => { tick(); cur.i = +v; arm = ""; saveCur(); draw(true); focusTop(); },
+  flag: () => { const id = cur.ids[cur.i]; cur.flags[id] = !cur.flags[id]; saveCur(); draw(); main.querySelector("[data-a=flag]").focus({ preventScroll: true }); },
+  guess: () => { const id = cur.ids[cur.i]; (cur.g ||= {})[id] = 1; const r = [...S.q[id]]; r[0] = 1; r[1] = day() + 1; r[4] = NOW() + 1; S.q[id] = r; save(); saveCur(); draw(); rail(); main.querySelector("[data-a=next]").focus({ preventScroll: true }); },
+  pause: () => { tick(); saveCur(); go("mock"); }, end: () => { if (Object.keys(cur.ans).length) finish(); else { cur = null; saveCur(); go("practise"); } },
+  finish: () => { if (arm === "finish") return finish(); arm = "finish"; draw(); main.querySelector("[data-a=finish]").focus(); },
+  redo: () => cur.mode === "recall" ? startTyped(cur.sub, shuffle(cur.ids.filter(id => cur.ans[id] === false).map(id => RC[id]))) : start("Missed questions", cur.ids.filter(id => id in cur.ans || cur.mode === "mock").filter(id => cur.ans[id] !== 0).map(id => Q[id])),
+  oldmock: v => { const m = S.mocks[v], q = (m.bad || []).map(id => Q[id]).filter(Boolean); start(`Missed in session ${m.ses} mock`, q); },
+  peek: v => go("topic-" + v), dunno: () => check(true),
+  iwas: v => { const id = cur.ids[cur.i], r = [...S.r[id]], ok = v === "1"; cur.ans[id] = ok; (cur.g ||= {})[id] = 1; const h = cur.hint?.[id]; r[0] = ok ? h ? 1 : 2 : 0; r[1] = day() + (ok && !h ? 3 : 1); r[3] += ok ? 1 : -1; r[4] = NOW() + 1; r[5] = ok ? 1 : 0; S.r[id] = r; save(); step(1); },
+  wipe: () => { if (arm !== "wipe") { arm = "wipe"; draw(); main.querySelector("[data-a=wipe]").focus({ preventScroll: true }); return; } const p = S.pref, c = S.c; S = blank(); S.pref = p; S.c = c; S.wipe = NOW(); cur = null; arm = ""; saveCur(); save(); rail(); draw(); }
+};
+function keep(a, v) { draw(); main.querySelector(`[data-a="${a}"][data-v="${v}"]`)?.focus({ preventScroll: true }); }
+document.addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (b && !b.disabled) A[b.dataset.a]?.(b.dataset.v); });
+document.addEventListener("submit", e => { if (e.target.id === "cform") { e.preventDefault(); return saveCard(); } if (e.target.id !== "rform") return; e.preventDefault(); cur.ids[cur.i] in cur.ans ? step(1) : check(); });
+document.addEventListener("input", e => {
+  if (e.target.id === "mynote") { S.n[arg] = [e.target.value, NOW()]; save(); }
+  if (e.target.id === "find" && !navOpen) search(e.target.value);
+});
+let back = "home";
+function search(v) {
+  v = v.trim();
+  if (v.length < 2) { if (view === "search") { term = ""; go(back); $("#find").focus(); } return; }
+  if (view !== "search") { back = location.hash.slice(1) || "home"; tick(); }
+  term = v; if (view !== "search") { view = "search"; history.pushState(null, "", "#search"); rail(); } draw(true);
+}
+$("#find").addEventListener("keydown", e => { if (e.key === "Enter") { const v = e.target.value; menu(false); search(v); } });
+document.addEventListener("change", e => { const k = e.target.id; if (["f1", "f2", "goal"].includes(k)) { S.pref = { ...S.pref, [k]: k === "goal" ? +e.target.value : e.target.value, at: NOW() }; save(); rail(); draw(); $("#" + k).focus({ preventScroll: true }); } });
+document.addEventListener("keydown", e => {
+  if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && e.target.id === "ranswer") { e.preventDefault(); $("#rform").requestSubmit(); return; }
+  if (e.key === "Escape" && navOpen) { menu(false); $("#menu").focus(); }
+  if (e.metaKey || e.ctrlKey || e.altKey || navOpen || view !== "quiz" || !cur || cur.done || cur.mode === "recall" || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  const k = e.key.toUpperCase(), i = "12345".includes(k) ? +k - 1 : "ABCDE".indexOf(k);
+  if (k.length === 1 && i >= 0) { e.preventDefault(); pick(perm(cur.ids[cur.i])[i]); }
+  else if (k === "ARROWRIGHT" && (cur.mode === "mock" || cur.ids[cur.i] in cur.ans)) step(1);
+  else if (k === "ARROWLEFT" && cur.i) step(-1);
+  else if (k === "F" && cur.mode === "mock") A.flag();
+});
+addEventListener("hashchange", () => route());
+addEventListener("pagehide", () => { tick(); saveCur(); });
+function boot(d) {
+  S = merge(ls.get("state") || blank(), d?.S || blank()); ownCards(); cur = d?.cur || ls.get("cur");
+  if (cur && !(cur.ids || []).every(id => cur.mode === "recall" ? RC[id] : Q[id])) cur = null;
+  if (cur?.mode === "recall" && !String(cur.sub || "").includes("@")) cur.sub = "all@" + (cur.sub || "");
+  for (const k in S.q) if (!Q[k]) delete S.q[k]; for (const k in S.r) if (!RC[k] && !k.startsWith("c-")) delete S.r[k];
+  if (d?.build) build = d.build;
+  route(true); if (d?.y) scrollTo(0, d.y); connect();
+}
+window.claude?.hot?.snapshot?.(() => { tick(); return { S, cur, build, y: scrollY }; });
+if (window.claude?.hot?.ready) window.claude.hot.ready(boot); else boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>

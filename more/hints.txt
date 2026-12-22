@@ -1,0 +1,109 @@
+e400ca | It is three weeks.
+332d18 | It is four weeks.
+b62218 | It is the lower of the two shareholder majorities.
+67dd4b | It is two weeks, not counting the day of notice or the meeting.
+2616f4 | It is well above the majority for an ordinary resolution.
+cfa2d5 | It is a small minority, one share in twenty.
+f7c814 | Exactly half isn't enough.
+23e78b | It is weeks, not days, but no more than about four.
+1706be | It is a quarter of the period for a connected person.
+d81365 | It is the same as for a preference to a connected person.
+f28f10 | It is the same fraction as a special resolution.
+837ee3 | It is far higher than the £750 for a winding-up petition.
+74bf93 | It is half the contract period.
+829157 | It is double the simple contract period.
+45ca04 | It is the longest of the main negligence periods.
+b13f5c | It is the same as for most torts.
+90fc25 | It is two months shorter than for service abroad.
+b622db | It is two months longer than for service at home.
+834686 | It is measured from service of the particulars, and is double the basic period.
+31e0a7 | It is two weeks.
+a0e0ca | It is longer than the three clear days for most applications.
+64dad0 | It is two and a half times the small claims limit.
+9aedbb | It is four times the fast track limit.
+fa95ae | It sits between small claims and intermediate.
+f75ce9 | It is three weeks.
+adc290 | It is under £100,000.
+4361c0 | It is three weeks from the decision.
+199b57 | It is just under two months.
+cb7560 | It is higher than the £2 million for other firms.
+103945 | It is just over one working week.
+a7c6bf | It lies between the 25% personal injury cap and the 50% general cap.
+56d274 | The fee can double, but no more.
+0826ca | It is the age for voting in a general election at the start of 2026.
+c4f8ed | Carpenters were promised extra money to finish flats on time.
+a37752 | It is about a month.
+79c0f1 | It dates from the 1970s, and consumer contracts have their own Act.
+1e2d02 | It is known as the CRA.
+7000dd | It is a 1957 case about a hospital patient.
+ba26ae | It means step by step.
+18032b | It is a quarter. The figure is 15% if injuries would only have been less severe.
+075629 | It is a round number of years from when the product was put into circulation.
+af2d0e | It is under £300.
+542535 | It is the later of the two occupiers' liability statutes.
+b82ebf | It is the same as for easements.
+d2ebc2 | It is about a month, counted in weeks.
+cd6919 | It used to be called the National Assembly for Wales.
+08be84 | It means to tie their hands.
+f175cd | It is a quarter of a year, but you must also act promptly.
+d433ad | It is shorter than any ordinary tort period.
+dde05a | It comes just after the section on interpreting legislation.
+34b1eb | It is two after the fair trial article.
+188c99 | It is one before the ban on retrospective punishment.
+871225 | It is just under a week.
+7ba1eb | It used to be 20.
+9e7c30 | It is a quarter of a year.
+cf6d2c | It used to be called retained EU law.
+72e977 | They must be present together.
+76a54b | It is just under the basic nil-rate band.
+f7e1d5 | It is four weeks.
+fd6ac6 | It is the same as the limit on legal owners of land.
+cf453b | It is half a year from the grant.
+9f5d73 | It is about eight weeks.
+aace18 | Taper relief starts after three, and this is the end point.
+1ec60f | It is the person the money belongs to.
+ee89f8 | It is the opposite of the side used in the cash book.
+1a336c | It is a little over a month.
+492193 | It is half a year after the accounting period ends.
+18015e | It is the same as the contract limitation period.
+ae937d | It is a small number, set by section 54(2).
+04822d | A trust corporation also works, but otherwise one isn't enough.
+2b104d | It is the number of legs on a table.
+cc4544 | It is the same as for nuisance.
+49dad8 | It has a Lands Chamber.
+f01195 | It is half the length of the period.
+d81488 | It is a full year.
+8db047 | It used to be half.
+0b33f8 | One is about fit and the other about spreading risk.
+26ebf2 | It is the same as for contract.
+11aed4 | The leading case is Armitage v Nurse.
+5c0ae9 | It is fewer than 20.
+88fafb | It is one tenth of the price.
+3869f0 | It is two weeks from completion.
+5eee5e | Wales gives about a month.
+775742 | It is about six weeks in calendar time.
+55a9fa | It is two working weeks.
+edb820 | It is about eight weeks from completion.
+80ba2c | It is the same as the limit for an overriding legal lease.
+dbe5bb | The longest is a year and the shortest is half that.
+d03785 | It comes straight before own occupation, ground (g).
+55c2a2 | It is the same as for section 20.
+812924 | It is the more serious neighbour of section 20.
+b99906 | It is unusual, because it isn't the prosecution.
+aea13f | The judge has no choice, only the minimum term to set.
+fd7408 | It is the usual side for a burden in criminal law.
+3e0a97 | It is narrower than for murder itself.
+6a9356 | It is a 2016 Supreme Court case.
+a16135 | It adds 12 hours to the basic limit.
+a7b35b | It is four days.
+aeba4b | It is two before the general fairness discretion.
+b2690f | It is two after the confession section.
+68abf8 | It is about six months.
+d2277d | It is a year.
+117fca | It is two after the main hearsay section, 114.
+f287a9 | It is three working weeks.
+a22bf3 | It is four weeks.
+567901 | It used to be two.
+19064d | It is the opposite of safe.
+b498bc | It starts at criminal responsibility and ends before adulthood.
+01793a | It is in double figures, but only just.

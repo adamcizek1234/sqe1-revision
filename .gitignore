@@ -1,0 +1,6 @@
+dist/
+index.html
+content.js
+__pycache__/
+.claude/
+.DS_Store
