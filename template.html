@@ -104,6 +104,7 @@ button.opt:hover:not([disabled]){border-color:var(--accent)}
 .opt em{font-style:normal;font-weight:600;font-size:14px;flex:none}
 .opt.ok em{color:var(--ok)}.opt.bad em{color:var(--bad)}
 #hint[hidden]{display:none}.why{margin-top:16px;background:var(--fill);border-radius:12px;padding:14px 16px;display:grid;gap:8px}
+.flagbox{margin-top:14px;display:grid;gap:8px}.flagbox .fh{outline:0}
 .mycard{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line);margin-top:12px}.mycard+.mycard{margin-top:0}.mycard>div:first-child{flex:1 1 260px;min-width:0;overflow-wrap:anywhere}
 .tabs button:last-child:nth-child(odd){grid-column:span 2}
 #cformh{scroll-margin-top:70px;outline:0}
@@ -169,7 +170,7 @@ const clock = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 36
 const ic = p => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`, GO = ic("M9 5l7 7-7 7");
 
 /* Saved state. q and r rows: [box, due day, times seen, times right, saved at, last result] */
-const blank = () => ({ q: {}, r: {}, t: {}, n: {}, c: {}, days: {}, mocks: [], pref: { f1: DATES.f1[0], f2: DATES.f2[0], goal: 20, at: 0 }, wipe: 0 });
+const blank = () => ({ q: {}, r: {}, t: {}, n: {}, c: {}, f: {}, days: {}, mocks: [], pref: { f1: DATES.f1[0], f2: DATES.f2[0], goal: 20, at: 0 }, wipe: 0 });
 let S = blank(), cur = null, view = "home", arg = "", term = "", build = { subs: [], what: "all", n: 20 }, arm = "", navOpen = false;
 const ls = { get(k) { try { return JSON.parse(localStorage.getItem("sqe1:" + k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem("sqe1:" + k, JSON.stringify(v)); } catch {} } };
 function merge(a, b) {
@@ -183,6 +184,7 @@ function merge(a, b) {
   }
   /* Your own cards survive "Erase my progress"; a deleted card stays as an empty marker so it can't come back from another device. */
   for (const src of [a, b]) for (const [id, v] of Object.entries(src.c || {})) if (!o.c[id] || v[5] > o.c[id][5]) o.c[id] = v;
+  for (const src of [a, b]) for (const [id, v] of Object.entries(src.f || {})) if (!o.f[id] || v.at > o.f[id].at) o.f[id] = v;
   o.mocks.sort((x, y) => x.at - y.at); o.mocks = o.mocks.slice(-30);
   return o;
 }
@@ -360,6 +362,30 @@ function startTyped(spec, rs) {
   cur = { title: KIND[k] + (id ? ": " + (T[id] || SUB[id]).name : ""), ids: rs.map(r => r.id), i: 0, ans: {}, typed: {}, mode: "recall", seed: 1, sub: spec }; saveCur(); go("quiz");
 }
 
+/* Flags for the developer. The Mac app sends new ones to a private form and brings back replies each time it checks for updates.
+   S.f[question id] = { why, note, at, ref, text, sent, reply, says } */
+const FORM = { url: "https://docs.google.com/forms/d/e/1FAIpQLSfsK78J0pQO78fgbfv3hK0D_mMgloQ9cq_Qk82LVSE9SZgEVg/formResponse", ref: "entry.680464001", id: "entry.1744334887", text: "entry.520377120", why: "entry.459223820", note: "entry.485739107", version: "entry.1294246696" };
+const CANFLAG = () => window.sqeShell >= 2, WHY = ["The answer is wrong", "The law is out of date", "The wording is unclear", "My answer should be accepted", "Something else"];
+const REPLY = { review: ["Under review", "warn"], fixed: ["Fixed", "ok"], ok: ["Checked, no change needed", ""] };
+let flagging = "", flagWhy = 0;
+const flagTag = f => { const [l, c] = f.reply ? REPLY[f.reply] : f.sent ? ["Sent to the developer", ""] : ["Waiting to send", ""]; return `<span class="tag ${c}">${l}</span>`; };
+function flagBox(id) {
+  if (!CANFLAG() || RC[id]?.own) return "";
+  const f = S.f[id], open = flagging === id, again = !f || f.reply === "fixed" || f.reply === "ok";
+  return `<div class="flagbox" data-flag="${id}">` + (open ? `<div class="stack"><p tabindex="-1" class="fh"><b>What's the problem?</b></p><div class="seg">${WHY.map((w, i) => `<button type="button" data-a="flagwhy" data-v="${i}" aria-pressed="${flagWhy === i}">${w}</button>`).join("")}</div>
+    <div><label class="l" for="flagnote">Details <span class="muted sm">(optional)</span></label><textarea id="flagnote" maxlength="500" placeholder="What should it say?"></textarea><p class="muted sm" style="margin-top:6px">This goes to the developer with the question, not your name or progress. Please leave out personal details.</p></div>
+    <div class="acts"><button type="button" class="btn p" data-a="flagsave" data-v="${id}">Flag question</button><button type="button" class="btn" data-a="flagopen" data-v="${id}">Cancel</button></div></div>`
+    : `${f ? `<p>${flagTag(f)}${f.says ? ` ${esc(f.says)}` : !f.sent ? ' <span class="muted sm">It sends the next time the app checks for updates.</span>' : ""}</p>` : ""}<div class="acts">${f && !f.sent ? `<button type="button" class="btn" data-a="flagdrop" data-v="${id}">Remove flag</button>` : again ? `<button type="button" class="btn" data-a="flagopen" data-v="${id}">${ic("M6 21V4h11l-2 4 2 4H6")}${f ? "Flag again" : "Flag a problem"}</button>` : ""}</div>`) + `</div>`;
+}
+/* Redraws only the flag box, so a half-typed answer or an open list stays put. */
+function paintFlag(id, focus) { for (const el of main.querySelectorAll(`[data-flag="${id}"]`)) { el.outerHTML = flagBox(id); } if (focus) main.querySelector(`[data-flag="${id}"] ${focus}`)?.focus({ preventScroll: true }); }
+window.sqeFlags = {
+  pending: () => Object.entries(S.f).filter(([, f]) => !f.sent).slice(0, 20).map(([id, f]) => ({ ref: f.ref, url: FORM.url, fields: { [FORM.ref]: f.ref, [FORM.id]: id, [FORM.text]: f.text, [FORM.why]: WHY[f.why], [FORM.note]: f.note, [FORM.version]: String(window.sqeVersion || "") } })),
+  sent(ref) { const e = Object.entries(S.f).find(([, f]) => f.ref === ref); if (!e) return; e[1].sent = NOW(); save(); this.show(e[0]); },
+  replies(all) { for (const [id, f] of Object.entries(S.f)) { const a = all && Object.hasOwn(all, id) && all[id]; if (!a || !f.sent || !Object.hasOwn(REPLY, a.status) || !(Date.parse(a.at) / 1000 >= f.at) || f.reply === a.status && f.says === String(a.note || "")) continue; f.reply = a.status; f.says = String(a.note || "").slice(0, 300); save(); this.show(id); } },
+  show(id) { if (view === "progress") draw(); else if (flagging !== id) paintFlag(id); }
+};
+
 /* Views */
 const row = (a, v, t, sub, end, dis) => `<button class="row" data-a="${a}" data-v="${v}" ${dis ? "disabled style='opacity:.6;cursor:default'" : ""}><span class="t"><b>${t}</b>${sub ? `<span>${sub}</span>` : ""}</span><span class="muted sm">${end}</span>${GO}</button>`;
 const bar = p => `<span class="meter"><i style="width:${p}%;background:var(--accent)"></i></span>`;
@@ -434,6 +460,7 @@ const V = {
     <div class="grid"><section class="card"><h2>By subject</h2>${[1, 2].map(f => `<h3 style="margin:14px 0 2px">FLK${f}</h3>` + SUBS.filter(s => s.flk === f).map(progRow).join("")).join("")}</section>
     <div class="col"><section class="card"><h2>Weak topics</h2>${weakTopics().slice(0, 10).map(topicRow).join("") || `<p class="muted" style="margin-top:8px">None yet.</p>`}</section>
     ${S.mocks.length ? `<section class="card"><h2>Past mocks</h2>${mockRows()}</section>` : ""}
+    ${Object.keys(S.f).length ? `<section class="card"><h2>Questions you flagged</h2>${Object.values(S.f).sort((a, b) => b.at - a.at).map(f => `<div style="padding:12px 0;border-top:1px solid var(--line);margin-top:10px"><p>${esc(f.text)}</p><p class="sm" style="margin-top:6px">${flagTag(f)} <span class="muted">${esc(WHY[f.why])}${f.says ? ". Reply: " + esc(f.says) : ""}</span></p></div>`).join("")}</section>` : ""}
     <section class="card stack"><h2>Settings</h2><div class="acts" style="gap:14px">${sel("f1", "FLK1 date")}${sel("f2", "FLK2 date")}<div><label class="l" for="goal">Questions a day</label><select class="field" id="goal">${[10, 20, 30, 40].map(n => `<option ${S.pref.goal === n ? "selected" : ""}>${n}</option>`).join("")}</select></div></div>
     <div><button class="btn" data-a="wipe" ${arm === "wipe" ? 'style="background:var(--bad-bg);color:var(--bad)"' : ""}>${arm === "wipe" ? "Press again to erase all progress and notes (your own cards stay)" : "Erase my progress"}</button></div></section></div></div></div>${foot0}`;
   },
@@ -452,6 +479,7 @@ const V = {
     <section class="card"><p class="muted sm" style="margin-bottom:10px">Question <span class="num">${cur.i + 1}</span> of <span class="num">${n}</span>${isMock ? "" : ` · ${esc(q.t.sub.name)}`}${q.e && !isMock ? " · Ethics" : ""}</p><p class="stem" id="stem" tabindex="-1">${q.s}</p>${options(q, a, shown, !isMock)}
     ${shown ? why(q, a) : ""}
     <div class="acts" style="margin-top:18px"><button class="btn" data-a="prev" ${cur.i ? "" : "disabled"}>Back</button>${isMock ? `<button class="btn" data-a="flag" aria-pressed="${!!cur.flags[id]}">${cur.flags[id] ? "Remove flag" : "Flag"}</button>` : ""}<button class="btn ${shown || isMock ? "p" : ""}" data-a="next" ${!shown && !isMock || isMock && cur.i === n - 1 ? "disabled" : ""}>${!isMock && ac === n && cur.i === n - 1 ? "See results" : "Next"}</button>${shown && a === 0 && S.q[id]?.[0] > 1 && !cur.g?.[id] ? `<button class="btn" data-a="guess">I guessed</button>` : cur.g?.[id] ? `<span class="muted sm" style="align-self:center">It will come back tomorrow</span>` : ""}</div></section>
+    ${isMock ? "" : flagBox(id)}
     ${isMock ? `<section class="card stack" style="margin-top:16px"><div class="split"><h2>All questions</h2><span class="muted sm">${ac} answered · ${Object.values(cur.flags).filter(Boolean).length} flagged</span></div><div class="nav">${cur.ids.map((x, i) => `<button data-a="jump" data-v="${i}" class="num ${x in cur.ans ? "a" : ""} ${cur.flags[x] ? "f" : ""}" ${i === cur.i ? 'aria-current="true"' : ""} aria-label="Question ${i + 1}, ${x in cur.ans ? "answered" : "not answered"}${cur.flags[x] ? ", flagged" : ""}">${i + 1}</button>`).join("")}</div><div><button class="btn" data-a="finish" ${arm === "finish" ? 'style="background:var(--warn-bg);color:var(--warn)"' : ""}>${arm === "finish" ? (n - ac ? `${n - ac} unanswered. Press again to finish` : "Press again to finish") : "Finish and mark"}</button></div></section>` : ""}</div>`;
   }
 };
@@ -462,7 +490,7 @@ const progRow = s => `<button class="prog" data-a="go" data-v="subject-${s.id}">
 const mockRows = () => S.mocks.map((m, i) => row("oldmock", i, `Session ${m.ses}${m.n < 85 ? ", half length" : ""}`, fmt(day(new Date(m.at * 1000)), { day: "numeric", month: "long" }) + ` · ${m.right} of ${m.n}`, pc(m.right, m.n) + "%")).reverse().join("");
 const options = (q, a, shown) => `<div class="opts">${perm(q.id).map((o, k) => { const c = shown ? o === 0 ? "ok" : o === a ? "bad" : "" : ""; return `<button class="opt ${c}" data-a="pick" data-v="${o}" ${shown ? "disabled" : `aria-pressed="${a === o}"`}><span class="k">${"ABCDE"[k]}</span><span class="o">${q.o[o]}</span>${c ? `<em>${o === 0 ? (a === 0 ? "Right" : "Answer") : "Your pick"}</em>` : ""}</button>`; }).join("")}</div>`;
 const why = q => `<div class="why"><p>${q.x}</p><p><button data-a="peek" data-v="${q.t.id}" style="color:var(--accent);text-decoration:underline;min-height:44px">Read the notes on ${q.t.name}</button></p></div>`;
-const reviewList = (ids, label) => ids.length ? `<section class="card"><h2>${label}</h2>${ids.map(id => { const q = Q[id], a = cur.ans[id]; return `<details style="border-top:1px solid var(--line);padding:4px 0"><summary style="cursor:pointer;padding:12px 0;min-height:44px"><span class="tag ${a === 0 ? "ok" : a === undefined ? "" : "bad"}">${a === 0 ? "Right" : a === undefined ? "No answer" : "Wrong"}</span>${cur.flags?.[id] ? ' <span class="tag warn">Flagged</span>' : ""} ${q.s}</summary>${options(q, a, true)}${why(q)}</details>`; }).join("")}</section>` : "";
+const reviewList = (ids, label) => ids.length ? `<section class="card"><h2>${label}</h2>${ids.map(id => { const q = Q[id], a = cur.ans[id]; return `<details style="border-top:1px solid var(--line);padding:4px 0"><summary style="cursor:pointer;padding:12px 0;min-height:44px"><span class="tag ${a === 0 ? "ok" : a === undefined ? "" : "bad"}">${a === 0 ? "Right" : a === undefined ? "No answer" : "Wrong"}</span>${cur.flags?.[id] ? ' <span class="tag warn">Flagged</span>' : ""} ${q.s}</summary>${options(q, a, true)}${why(q)}${flagBox(id)}</details>`; }).join("")}</section>` : "";
 function result() {
   const ids = cur.ids.filter(id => id in cur.ans), rec = cur.mode === "recall", ok = ids.filter(id => rec ? cur.ans[id] : cur.ans[id] === 0), bad = ids.filter(id => !ok.includes(id)), secs = sum(ids, id => cur.time?.[id] || 0) / (ids.length || 1);
   return head(`${ok.length} of ${ids.length} right`, esc(cur.title) + (rec ? "" : ` · ${Math.round(secs)} seconds a question on average (the exam allows about 108)`)) + `<div class="col quiz"><div class="acts">${bad.length ? `<button class="btn p" data-a="redo">Go again on the ${bad.length} you missed</button>` : ""}<button class="btn ${bad.length ? "" : "p"}" data-a="${rec ? "recall" : "go"}" data-v="${rec ? cur.sub : "home"}">${rec ? (typedPool(cur.sub).length > 15 ? "Another 15" : "Go again on all of them") : "Home"}</button></div>
@@ -484,7 +512,7 @@ function recallQ() {
   ${r.h ? `<p class="why" id="hint" ${cur.hint?.[id] ? "" : "hidden"}><span><b>Hint.</b> ${r.h}</span></p>` : ""}
   ${reply}
   ${shown && r.t ? `<p><button type="button" data-a="peek" data-v="${r.t}" style="color:var(--accent);text-decoration:underline;min-height:44px">Read the notes on ${T[r.t].name}</button></p>` : ""}
-  <div class="acts" style="margin-top:16px"><button class="btn p" type="submit">${shown ? cur.i === n - 1 ? "See results" : "Next" : "Check"}</button>${shown ? v.trim() && !cur.g?.[id] ? a ? r.own ? `<button class="btn" type="button" data-a="iwas" data-v="0">Mark as missed</button>` : "" : `<button class="btn" type="button" data-a="iwas" data-v="1">I was right</button>` : "" : `${r.h && !cur.hint?.[id] ? `<button class="btn" type="button" data-a="hint">Hint</button>` : ""}<button class="btn" type="button" data-a="dunno">I don't know</button>`}</div></form></section></div>`;
+  <div class="acts" style="margin-top:16px"><button class="btn p" type="submit">${shown ? cur.i === n - 1 ? "See results" : "Next" : "Check"}</button>${shown ? v.trim() && !cur.g?.[id] ? a ? r.own ? `<button class="btn" type="button" data-a="iwas" data-v="0">Mark as missed</button>` : "" : `<button class="btn" type="button" data-a="iwas" data-v="1">I was right</button>` : cur.prev?.[id] ? `<button class="btn" type="button" data-a="unmark">${a ? "Actually, I was wrong" : "Undo"}</button>` : "" : `${r.h && !cur.hint?.[id] ? `<button class="btn" type="button" data-a="hint">Hint</button>` : ""}<button class="btn" type="button" data-a="dunno">I don't know</button>`}</div></form></section>${flagBox(id)}</div>`;
 }
 const note = r => !r.x ? "" : norm(plain(r.x)) === norm(r.a[0]) ? "" : r.x;
 /* Facts also accept the answer inside a short sentence ("it's the seller's solicitor"), but not one that hedges or negates. */
@@ -518,7 +546,7 @@ function draw(top) {
 }
 function route(first) {
   const h = decodeURIComponent(location.hash.slice(1)) || "home", m = h.match(/^(subject|topic)-(.+)$/);
-  tick(); view = m ? m[1] : V[h] ? h : "home"; arg = m ? m[2] : ""; last = Date.now(); arm = ""; if (view !== "cards") edit = "";
+  tick(); view = m ? m[1] : V[h] ? h : "home"; arg = m ? m[2] : ""; flagging = ""; last = Date.now(); arm = ""; if (view !== "cards") edit = "";
   if (view === "search" && !term) view = "home";
   if (view !== "search" && term) { term = ""; $("#find").value = ""; }
   menu(false); rail(); draw(true); if (!first) focusTop();
@@ -529,7 +557,7 @@ function menu(o) { navOpen = o; $("#rail").classList.toggle("open", o); $("#menu
 function step(d) {
   const n = cur.ids.length;
   if (d > 0 && cur.i === n - 1) { if (cur.mode !== "mock") finish(); return; }
-  tick(); cur.i = Math.max(0, Math.min(n - 1, cur.i + d)); arm = ""; saveCur(); draw(true); focusTop();
+  tick(); cur.i = Math.max(0, Math.min(n - 1, cur.i + d)); arm = ""; flagging = ""; saveCur(); draw(true); focusTop();
 }
 function pick(o) {
   const id = cur.ids[cur.i];
@@ -550,6 +578,10 @@ function saveCard() {
   $("#live").textContent = was ? "Changes saved" : "Card added"; $("#cq").focus({ preventScroll: !!was }); if (was) $("#cformh").scrollIntoView({ block: "start" });
 }
 const A = {
+  flagopen: v => { const was = flagging; flagging = was === v ? "" : v; flagWhy = 0; if (was && was !== v) paintFlag(was); paintFlag(v, flagging ? ".fh" : "[data-a=flagopen]"); },
+  flagwhy: v => { flagWhy = +v; main.querySelectorAll("[data-a=flagwhy]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v)); },
+  flagsave: v => { const x = Q[v] || RC[v]; S.f[v] = { why: flagWhy, note: $("#flagnote").value.trim(), at: NOW(), ref: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), text: plain(x.s || x.q).slice(0, 400) }; flagging = ""; save(); paintFlag(v, "button"); $("#live").textContent = "Question flagged"; },
+  flagdrop: v => { delete S.f[v]; save(); paintFlag(v, "button"); $("#live").textContent = "Flag removed"; },
   newcard: v => { edit = ""; preset = v; go("cards"); setTimeout(() => { $("#cq")?.focus({ preventScroll: true }); $("#cformh")?.scrollIntoView({ block: "start" }); }, 60); },
   editcard: v => { edit = v; arm = ""; draw(); $("#cformh").scrollIntoView({ block: "start" }); $("#cq").focus({ preventScroll: true }); },
   canceledit: () => { edit = ""; draw(); $("#cformh").focus(); },
@@ -575,8 +607,16 @@ const A = {
   redo: () => cur.mode === "recall" ? startTyped(cur.sub, shuffle(cur.ids.filter(id => cur.ans[id] === false).map(id => RC[id]))) : start("Missed questions", cur.ids.filter(id => id in cur.ans || cur.mode === "mock").filter(id => cur.ans[id] !== 0).map(id => Q[id])),
   oldmock: v => { const m = S.mocks[v], q = (m.bad || []).map(id => Q[id]).filter(Boolean); start(`Missed in session ${m.ses} mock`, q); },
   peek: v => go("topic-" + v), dunno: () => check(true),
-  iwas: v => { const id = cur.ids[cur.i], r = [...S.r[id]], ok = v === "1"; cur.ans[id] = ok; (cur.g ||= {})[id] = 1; const h = cur.hint?.[id]; r[0] = ok ? h ? 1 : 2 : 0; r[1] = day() + (ok && !h ? 3 : 1); r[3] += ok ? 1 : -1; r[4] = NOW() + 1; r[5] = ok ? 1 : 0; S.r[id] = r; save(); step(1); },
-  wipe: () => { if (arm !== "wipe") { arm = "wipe"; draw(); main.querySelector("[data-a=wipe]").focus({ preventScroll: true }); return; } const p = S.pref, c = S.c; S = blank(); S.pref = p; S.c = c; S.wipe = NOW(); cur = null; arm = ""; saveCur(); save(); rail(); draw(); }
+  iwas: v => {
+    const id = cur.ids[cur.i], ok = v === "1", h = cur.hint?.[id], r = [...S.r[id]]; (cur.prev ||= {})[id] = [cur.ans[id], S.r[id]];
+    cur.ans[id] = ok; (cur.g ||= {})[id] = 1; r[0] = ok ? h ? 1 : 2 : 0; r[1] = day() + (ok && !h ? 3 : 1); r[3] += ok ? 1 : -1; r[4] = Math.max(NOW(), r[4]) + 1; r[5] = ok ? 1 : 0; S.r[id] = r;
+    save(); saveCur(); draw(); $("#live").textContent = ok ? "Marked right" : "Marked as missed"; $("#rform [type=submit]").focus({ preventScroll: true });
+  },
+  unmark: () => {
+    const id = cur.ids[cur.i], p = cur.prev?.[id]; if (!p) return; const r = [...p[1]]; r[4] = Math.max(NOW(), S.r[id][4]) + 1; S.r[id] = r; cur.ans[id] = p[0]; delete cur.prev[id]; delete cur.g[id];
+    save(); saveCur(); draw(); $("#live").textContent = "Mark reset"; $("#rform [type=submit]").focus({ preventScroll: true });
+  },
+  wipe: () => { if (arm !== "wipe") { arm = "wipe"; draw(); main.querySelector("[data-a=wipe]").focus({ preventScroll: true }); return; } const { pref, c, f } = S; S = { ...blank(), pref, c, f }; S.wipe = NOW(); cur = null; arm = ""; saveCur(); save(); rail(); draw(); }
 };
 function keep(a, v) { draw(); main.querySelector(`[data-a="${a}"][data-v="${v}"]`)?.focus({ preventScroll: true }); }
 document.addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (b && !b.disabled) A[b.dataset.a]?.(b.dataset.v); });

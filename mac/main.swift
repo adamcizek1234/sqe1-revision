@@ -7,6 +7,7 @@ import WebKit
 
 let info = Bundle.main.infoDictionary ?? [:]
 let feed = ProcessInfo.processInfo.environment["SQE_FEED"].flatMap(URL.init) ?? URL(string: info["SQEFeed"] as! String)!
+let repliesURL = ProcessInfo.processInfo.environment["SQE_REPLIES"].flatMap(URL.init) ?? URL(string: info["SQEReplies"] as! String)!
 let publicKey = try! Curve25519.Signing.PublicKey(rawRepresentation: Data(base64Encoded: info["SQEPublicKey"] as! String)!)
 let shell = info["SQEShell"] as! Int
 let bundledBuild = Int(info["CFBundleVersion"] as! String)!
@@ -76,11 +77,11 @@ final class Progress: NSObject, WKScriptMessageHandler {
             try? FileManager.default.copyItem(at: file, to: support.appendingPathComponent("progress-damaged-\(Int(Date().timeIntervalSince1970)).json"))
         }
     }
-    var script: WKUserScript {
+    func script(version: String) -> WKUserScript {
         let json = String(data: try! JSONEncoder().encode(values), encoding: .utf8)!.replacingOccurrences(of: "\u{2028}", with: "\\u2028").replacingOccurrences(of: "\u{2029}", with: "\\u2029")
         return WKUserScript(source: """
         (() => {
-          window.sqeApp = true;
+          window.sqeApp = true; window.sqeShell = \(shell); window.sqeVersion = "\(version)";
           const saved = \(json), set = Storage.prototype.setItem;
           for (const k in saved) if (localStorage.getItem(k) === null) set.call(localStorage, k, saved[k]);
           Storage.prototype.setItem = function (k, v) { set.call(this, k, v); if (this === localStorage) webkit.messageHandlers.save.postMessage([String(k), String(v)]); };
@@ -96,7 +97,7 @@ final class Progress: NSObject, WKScriptMessageHandler {
 
 final class App: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDelegate {
     let content = Content(), progress = Progress()
-    var window: NSWindow!, web: WKWebView!, waiting: Release?, busy = false
+    var window: NSWindow!, web: WKWebView!, waiting: Release?, busy = false, launched = false
     let button = NSButton(title: "Update ready: reload", target: nil, action: #selector(applyUpdate))
 
     func applicationDidFinishLaunching(_ n: Notification) {
@@ -104,7 +105,6 @@ final class App: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDele
         let conf = WKWebViewConfiguration()
         conf.setURLSchemeHandler(PageServer(content), forURLScheme: "sqe")
         conf.userContentController.add(progress, name: "save")
-        conf.userContentController.addUserScript(progress.script)
         web = WKWebView(frame: .zero, configuration: conf)
         web.navigationDelegate = self; web.uiDelegate = self
         web.setValue(false, forKey: "drawsBackground")
@@ -119,11 +119,14 @@ final class App: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDele
         window.addTitlebarAccessoryViewController(bar); button.isHidden = true
 
         load(); window.makeKeyAndOrderFront(nil); NSApp.activate(ignoringOtherApps: true)
-        check(asked: false)
         Timer.scheduledTimer(withTimeInterval: 6 * 3600, repeats: true) { [weak self] _ in self?.check(asked: false) }
     }
     func applicationShouldTerminateAfterLastWindowClosed(_ a: NSApplication) -> Bool { true }
-    func load() { web.load(URLRequest(url: URL(string: "sqe://app/")!)) }
+    func load() {
+        web.configuration.userContentController.removeAllUserScripts()
+        web.configuration.userContentController.addUserScript(progress.script(version: content.version))
+        web.load(URLRequest(url: URL(string: "sqe://app/")!))
+    }
 
     // MARK: Updates
     @objc func checkNow() { check(asked: true) }
@@ -131,6 +134,7 @@ final class App: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDele
         if busy { return }; busy = true
         Task { @MainActor in
             defer { busy = false }
+            await syncFlags()
             do {
                 let meta = try await fetch(feed, limit: 20_000), r = try JSONDecoder().decode(Release.self, from: meta)
                 guard publicKey.isValidSignature(Data(base64Encoded: r.signature) ?? Data(), for: r.signed) else { throw Problem.badSignature }
@@ -169,6 +173,31 @@ final class App: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDele
         if a.runModal() == .alertFirstButtonReturn { NSWorkspace.shared.open(URL(string: info["SQEPage"] as! String)!) }
     }
     func tell(_ title: String, _ text: String) { let a = NSAlert(); a.messageText = title; a.informativeText = text; a.runModal() }
+
+    // MARK: Flagged questions: send new ones to the developer's private form, then fetch the replies
+    func webView(_ w: WKWebView, didFinish n: WKNavigation!) { if !launched { launched = true; check(asked: false) } }
+    struct Flag: Decodable { let ref: String, url: String, fields: [String: String] }
+    func syncFlags() async {
+        guard let raw = try? await page("return JSON.stringify(window.sqeFlags ? sqeFlags.pending() : [])") as? String,
+              let flags = try? JSONDecoder().decode([Flag].self, from: Data(raw.utf8)) else { return }
+        for f in flags {
+            do { try await send(f); _ = try await page("sqeFlags.sent(ref)", ["ref": f.ref]) }
+            catch { NSLog("Flag not sent, will retry: \(error)"); break }
+        }
+        if let data = try? await fetch(repliesURL, limit: 2_000_000), let text = String(data: data, encoding: .utf8) {
+            _ = try? await page("if (window.sqeFlags) sqeFlags.replies(JSON.parse(text))", ["text": text])
+        }
+    }
+    func page(_ js: String, _ args: [String: Any] = [:]) async throws -> Any? { try await web.callAsyncJavaScript(js, arguments: args, in: nil, contentWorld: .page) }
+    func send(_ f: Flag) async throws {
+        guard let u = URL(string: f.url), u.scheme == "https", u.host == "docs.google.com", u.path.hasPrefix("/forms/"), u.path.hasSuffix("/formResponse") else { throw Problem.badResponse }
+        let ok = CharacterSet(charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~")
+        var q = URLRequest(url: u, timeoutInterval: 30); q.httpMethod = "POST"
+        q.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+        q.httpBody = Data(f.fields.map { "\($0.key.addingPercentEncoding(withAllowedCharacters: ok)!)=\($0.value.addingPercentEncoding(withAllowedCharacters: ok)!)" }.joined(separator: "&").utf8)
+        let (_, r) = try await URLSession.shared.data(for: q)
+        guard (r as? HTTPURLResponse)?.statusCode == 200, r.url?.host == "docs.google.com", r.url?.path.hasSuffix("/formResponse") == true else { throw Problem.badResponse }
+    }
 
     // MARK: Links open in the browser; the window only ever shows the app
     func webView(_ w: WKWebView, decidePolicyFor a: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {

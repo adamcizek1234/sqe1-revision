@@ -29,6 +29,7 @@ cat > "$APP/Info.plist" <<P
 <key>SQEShell</key><integer>$SHELL_VERSION</integer>
 <key>SQEPublicKey</key><string>$PUB</string>
 <key>SQEFeed</key><string>https://github.com/$REPO/releases/latest/download/update.json</string>
+<key>SQEReplies</key><string>https://raw.githubusercontent.com/$REPO/main/flags/replies.json</string>
 <key>SQEPage</key><string>https://github.com/$REPO/releases/latest</string>
 </dict></plist>
 P
