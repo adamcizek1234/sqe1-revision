@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>SQE1 revision</title>
-<meta name="claude:search" content="Revision app for the SQE1 exam in January 2027. Short notes on all FLK1 and FLK2 subjects, 601 practice questions with explanations, spaced review, 457 flashcards with typed answers, and timed mock sessions in the 2027 format.">
+<meta name="claude:search" content="Revision app for the SQE1 exam in January 2027. Short notes on all FLK1 and FLK2 subjects, 601 practice questions with explanations, spaced review, 1,790 flashcards with typed answers, and timed mock sessions in the 2027 format.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -157,7 +157,7 @@ for (const s of SUBS) {
   for (const t of s.topics) t.rc = [];
   for (const r of s.rc) { RC[r.id] = r; r.sub = s; T[r.t].rc.push(r); }
 }
-const ALLR = Object.values(RC), ALLQ = Object.values(Q), ALLT = Object.values(T);
+const ALLR = Object.values(RC), ALLQ = Object.values(Q), ALLT = Object.values(T), EVERY = { qs: ALLQ, rc: ALLR };
 const SES = { 1: "Business, Dispute Resolution and Legal Services", 2: "Tort, Contract and the Legal System", 3: "Wills, Trusts, Land and Solicitors Accounts", 4: "Property Practice, Criminal Law and Practice, and Solicitors Accounts" };
 const DATES = { f1: ["2027-01-11", "2027-01-12", "2027-01-13", "2027-01-14", "2027-01-15"], f2: ["2027-01-18", "2027-01-19", "2027-01-20", "2027-01-21", "2027-01-22"] };
 const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt() + ";");
@@ -248,10 +248,15 @@ function mark(id, ok, bucket = "q", helped) {
 }
 const seen = q => !!S.q[q.id], due = q => S.q[q.id] && S.q[q.id][1] <= day() && examDay(q.t.sub.flk) >= day(), missed = q => S.q[q.id] && !S.q[q.id][5];
 const val = q => S.q[q.id] ? Math.min(1, S.q[q.id][0] / 3) : 0, sum = (a, f) => a.reduce((x, y) => x + f(y), 0);
-const progress = qs => Math.round(100 * sum(qs, val) / (qs.length || 1));
+/* Secure % is half questions, half flashcards, for a topic, a subject or everything. */
+const valR = r => S.r[r.id] ? Math.min(1, S.r[r.id][0] / 3) : 0, avg = (a, f) => sum(a, f) / (a.length || 1);
+const progress = x => Math.round(50 * avg(x.qs, val) + 50 * avg(x.rc, valR));
+/* Every question and card counts here, so early progress needs a decimal place to show. */
+const overall = () => { const p = 50 * avg(ALLQ, val) + 50 * avg(ALLR, valR); return p > 0 && p < 10 ? Math.max(.1, p).toFixed(1) : Math.round(p); };
+const triedR = r => !!S.r[r.id], dueR = r => S.r[r.id] && S.r[r.id][1] <= day() && examDay(r.sub.flk) >= day();
 const rate = t => S.t[t.id]?.[0] ?? undefined;
 function weakness(t) {
-  const s = t.qs.filter(seen), right = sum(s, q => S.q[q.id][5]); let w = 0;
+  const s = [...t.qs.filter(seen).map(q => S.q[q.id]), ...t.rc.filter(triedR).map(r => S.r[r.id])], right = sum(s, o => o[5]); let w = 0;
   if (rate(t) === 0) w += 2; if (rate(t) === 1) w += 1;
   if (s.length) w += 2 * (1 - right / s.length);
   return w >= .9 ? w : 0;
@@ -329,13 +334,21 @@ function mock(s, half) {
 }
 
 /* Quick recall */
-const norm = s => (s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[£,.'’"()]/g, "").replace(/%|\bper cent\b/g, " percent").replace(/&/g, " and ").replace(/-/g, " ").replace(/\b(the|a|an|of)\b/g, " ").replace(/\s+/g, " ").trim() || s.toLowerCase().trim());
+/* Number words count the same as figures, so "14 days" and "fourteen days" both work. */
+const NUMS = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, twenty: 20, thirty: 30, forty: 40, fifty: 50, one: 1 };
+const NUMW = new RegExp("\\b(" + Object.keys(NUMS).join("|") + ")\\b", "g");
+const norm = s => (s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[£,.'’"()]/g, "").replace(/%|\bper cent\b/g, " percent").replace(/&/g, " and ").replace(/-/g, " ").replace(NUMW, w => NUMS[w]).replace(/\b(the|a|an|of)\b/g, " ").replace(/\s+/g, " ").trim() || s.toLowerCase().trim());
+/* Small typos are fine, but each word is compared on its own, so Rome I is not Rome II and hold-over is not roll-over. */
 function near(a, b) {
-  if (a === b) return true; const n = Math.min(a.length, b.length);
+  if (a === b) return true; const n = Math.min(a.length, b.length), A = a.split(" "), B = b.split(" ");
+  if (A.length > 1 && A.length === B.length) return !/\d/.test(a + b) && A.every((x, i) => near(x, B[i]) || Math.min(x.length, B[i].length) > 3 && slip(x, B[i]) <= 1);
   if (/\d/.test(a + b) || n < 6 || Math.abs(a.length - b.length) > 2) return false;
+  return slip(a, b) <= (n < 12 ? 1 : 2);
+}
+function slip(a, b) {
   let p = [...Array(b.length + 1).keys()];
   for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); p = c; }
-  return p[b.length] <= (n < 12 ? 1 : 2);
+  return p[b.length];
 }
 /* Your own cards: S.c rows are [front, answer, hint, explanation, subject, saved at, deleted]. */
 const MAXC = 300, NOSUB = { id: "", name: "My flashcards", flk: 2 };
@@ -347,15 +360,17 @@ const cardDue = r => !S.r[r.id] || S.r[r.id][1] <= day();
 let edit = "", preset = "";
 const dirty = () => !!edit || ["cq", "ca", "ch", "cx"].some(k => $("#" + k)?.value.trim());
 /* Typed answers. spec is kind@scope: kind all, def or num; scope a subject, a topic or nothing. */
-const KIND = { all: "Flashcards", def: "Quick facts", num: "Numbers and time limits", own: "My flashcards" };
+const KIND = { due: "Flashcards due", all: "Flashcards", def: "Quick facts", num: "Numbers and time limits", own: "My flashcards" };
 function typedPool(spec) {
   const [k, id] = spec.split("@"); if (k === "own") return mine(id);
   const all = id ? (T[id] || SUB[id]).rc : ALLR.filter(r => examDay(r.sub.flk) >= day());
-  return all.filter(r => k === "all" || (k === "num") === !!r.n);
+  return k === "due" ? all.filter(dueR) : all.filter(r => k === "all" || (k === "num") === !!r.n);
 }
+/* A topic runs all its cards; bigger decks go 15 at a time. */
+const deckSize = spec => T[spec.split("@")[1]] ? 30 : 15;
 function recall(spec) {
   const rk = r => S.r[r.id] ? (S.r[r.id][1] <= day() ? 0 : 2) : 1;
-  startTyped(spec, shuffle(typedPool(spec)).sort((a, b) => rk(a) - rk(b)).slice(0, 15));
+  startTyped(spec, shuffle(typedPool(spec)).sort((a, b) => rk(a) - rk(b)).slice(0, deckSize(spec)));
 }
 function startTyped(spec, rs) {
   if (!rs.length) return; const [k, id] = spec.split("@");
@@ -398,26 +413,26 @@ const V = {
     const pace = Math.max(n1 > 2 ? Math.ceil(f1u / (n1 - 2)) : f1u, n2 > 2 ? Math.ceil((f1u + f2u) / (n2 - 2)) : unseen.length);
     const cd = (n, f) => n < 0 ? "" : `<div><span class="muted">FLK${f}</span><b>${n ? pl(n, "day") : "Today"}</b><span class="muted">${fmt(t + n, { weekday: "long", day: "numeric", month: "long" })}</span></div>`;
     const cont = ALLT.filter(x => examDay(x.sub.flk) >= t).find(x => rate(x) === undefined);
-    return head(fmt(t, { weekday: "long", day: "numeric", month: "long" }), `${progress(ALLQ)}% secure overall${st ? ` · ${st}-day streak` : ""}`) +
+    return head(fmt(t, { weekday: "long", day: "numeric", month: "long" }), `${overall()}% secure overall${st ? ` · ${st}-day streak` : ""}`) +
     `<div class="col"><section class="card"><h2 class="sr">Exam countdown</h2><div class="count">${cd(n1, 1)}${cd(n2, 2)}${n2 < 0 ? "<p>Both sittings have passed. You can change the dates on the Progress page.</p>" : ""}</div>
     ${unseen.length ? `<p style="margin-bottom:14px">${pl(unseen.length, "question")} you haven't tried yet. About <b>${pace} new ones a day</b> gets through them with two days to spare before each paper.</p>` : ""}
     <div class="acts">${resume() ? `<button class="btn p" data-a="go" data-v="quiz">Resume ${esc(cur.title)}</button>` : ""}<button class="btn ${resume() ? "" : "p"}" data-a="daily">Start today's ${S.pref.goal}</button><button class="btn" data-a="go" data-v="mock">Mock exams</button></div></section>
     <div class="grid"><div class="col"><section class="card"><div class="split"><h2>Today</h2><span class="muted sm">${pl(done, "answer")} so far</span></div>
     ${row("daily", "", "Daily " + S.pref.goal, "Reviews first, then new questions from every subject", done >= S.pref.goal ? "Done" : "To do")}
-    ${row("due", "", "Review due", "Questions timed to come back today", dues.length + " due", !dues.length)}
+    ${row("due", "", "Review due", "Questions timed to come back today", dues.length + " due", !dues.length)}${cardsDue()}
     ${cont ? row("go", "topic-" + cont.id, "Continue the notes", esc(cont.sub.name) + ": " + cont.name, ALLT.filter(x => rate(x) === undefined).length + " unrated") : ""}
     ${row("recall", "def@", "Quick facts", "Flashcards: type the answer, then check it", "15")}${row("recall", "num@", "Numbers and time limits", "Flashcards on deadlines, thresholds and majorities", "15")}${row("go", "cards", "My flashcards", "Make your own cards and test yourself", mine().length || "")}</section>
-    <section class="card"><h2>Weak topics</h2>${weak.length ? weak.slice(0, 5).map(topicRow).join("") + `<div class="acts" style="margin-top:10px"><button class="btn" data-a="weak">Quiz my weak topics</button></div>` : `<p class="muted" style="margin-top:8px">Topics collect here when you rate them Shaky or Not yet, or miss their questions.</p>`}</section></div>
+    <section class="card"><h2>Weak topics</h2>${weak.length ? weak.slice(0, 5).map(topicRow).join("") + `<div class="acts" style="margin-top:10px"><button class="btn" data-a="weak">Quiz my weak topics</button></div>` : `<p class="muted" style="margin-top:8px">Topics collect here when you rate them Shaky or Not yet, or miss their questions and flashcards.</p>`}</section></div>
     <section class="card"><h2>Progress</h2>${[1, 2].map(f => `<h3 style="margin:14px 0 2px">FLK${f}</h3>` + SUBS.filter(s => s.flk === f).map(progRow).join("")).join("")}</section></div></div>${foot0}`;
   },
   subject() {
     const s = SUB[arg]; if (!s) return V.home();
-    return head(esc(s.name), `FLK${s.flk} · mock session ${s.ses.join(" and ")} · ${progress(s.qs)}% secure`) +
+    return head(esc(s.name), `FLK${s.flk} · mock session ${s.ses.join(" and ")} · ${progress(s)}% secure`) +
     `<div class="col"><div class="acts"><button class="btn p" data-a="subquiz" data-v="${s.id}">Quiz this subject</button><button class="btn" data-a="recall" data-v="def@${s.id}">Quick facts · ${typedPool("def@" + s.id).length}</button><button class="btn" data-a="recall" data-v="num@${s.id}">Numbers · ${typedPool("num@" + s.id).length}</button>${mine(s.id).length ? `<button class="btn" data-a="recall" data-v="own@${s.id}">My cards · ${mine(s.id).length}</button>` : ""}</div><section class="card"><h2>Topics</h2>${s.topics.map(topicRow).join("")}</section></div>`;
   },
   topic() {
     const t = T[arg]; if (!t) return V.home(); const s = t.sub, p = s.topics[t.i - 1], n = s.topics[t.i + 1], r = rate(t);
-    return `<div class="acts" style="margin-bottom:14px"><button class="btn" data-a="go" data-v="subject-${s.id}">${ic("M15 5l-7 7 7 7")}${esc(s.name)}</button>${cur && Object.keys(cur.ans).length && cur.mode !== "mock" ? `<button class="btn" data-a="go" data-v="quiz">Back to the quiz</button>` : ""}</div>` + head(t.name, `Topic ${t.i + 1} of ${s.topics.length} · ${pl(t.qs.length, "question")}, ${t.qs.filter(seen).length} tried · ${pl(t.rc.length, "flashcard")}, ${t.rc.filter(r => S.r[r.id]).length} tried`) +
+    return `<div class="acts" style="margin-bottom:14px"><button class="btn" data-a="go" data-v="subject-${s.id}">${ic("M15 5l-7 7 7 7")}${esc(s.name)}</button>${cur && Object.keys(cur.ans).length && cur.mode !== "mock" ? `<button class="btn" data-a="go" data-v="quiz">Back to the quiz</button>` : ""}</div>` + head(t.name, `Topic ${t.i + 1} of ${s.topics.length} · ${progress(t)}% secure · ${pl(t.qs.length, "question")}, ${t.qs.filter(seen).length} tried · ${pl(t.rc.length, "flashcard")}, ${t.rc.filter(r => S.r[r.id]).length} tried`) +
     `<div class="col" style="max-width:860px"><article class="card notes">${t.html}</article>
     <section class="card stack"><div><h2 style="margin-bottom:10px">How well do you know this?</h2><div class="seg">${["Not yet", "Shaky", "Confident"].map((l, i) => `<button class="r${i}" data-a="rate" data-v="${i}" aria-pressed="${r === i}">${l}</button>`).join("")}</div></div>
     <div class="acts"><button class="btn p" data-a="topicquiz" data-v="${t.id}">Quiz this topic · ${t.qs.length}</button><button class="btn" data-a="recall" data-v="all@${t.id}">Flashcards · ${t.rc.length}</button><button class="btn" data-a="newcard" data-v="${s.id}">Make a flashcard</button>${n ? `<button class="btn" data-a="go" data-v="topic-${n.id}">Next: ${n.name}</button>` : p ? `<button class="btn" data-a="go" data-v="subject-${s.id}">Back to all topics</button>` : ""}</div></section>
@@ -426,7 +441,7 @@ const V = {
   practise() {
     const pool = buildPool(), chip = (k, v, l, on) => `<button data-a="${k}" data-v="${v}" aria-pressed="${on}">${l}</button>`;
     return head("Practise", "Every question has an explanation, and questions you miss come back sooner.") +
-    `<div class="col"><section class="card">${row("daily", "", "Daily " + S.pref.goal, "Reviews first, then new questions from every subject", "")}${row("due", "", "Review due", "Questions timed to come back today", live().filter(due).length + " due", !live().some(due))}${row("weak", "", "Weak topics", "Up to 20 from the topics you find hardest", weakTopics().length + " topics", !weakTopics().length)}${row("recall", "def@", "Quick facts", "Flashcards: type the answer, then check it", "15")}${row("recall", "num@", "Numbers and time limits", "Flashcards on deadlines, thresholds and majorities", "15")}${row("go", "cards", "My flashcards", "Make your own cards and test yourself", mine().length || "")}</section>
+    `<div class="col"><section class="card">${row("daily", "", "Daily " + S.pref.goal, "Reviews first, then new questions from every subject", "")}${row("due", "", "Review due", "Questions timed to come back today", live().filter(due).length + " due", !live().some(due))}${cardsDue()}${row("weak", "", "Weak topics", "Up to 20 from the topics you find hardest", weakTopics().length + " topics", !weakTopics().length)}${row("recall", "def@", "Quick facts", "Flashcards: type the answer, then check it", "15")}${row("recall", "num@", "Numbers and time limits", "Flashcards on deadlines, thresholds and majorities", "15")}${row("go", "cards", "My flashcards", "Make your own cards and test yourself", mine().length || "")}</section>
     <section class="card stack"><h2>Build a quiz</h2>
     <div><p class="l" style="font-weight:600;margin-bottom:6px">Subjects <span class="muted sm">(none picked means all)</span></p><div class="seg">${SUBS.map(s => chip("bsub", s.id, esc(s.name), build.subs.includes(s.id))).join("")}</div></div>
     <div><p style="font-weight:600;margin-bottom:6px">Questions</p><div class="seg">${[["all", "All"], ["new", "Not tried"], ["missed", "Missed last time"], ["ethics", "Ethics"]].map(([v, l]) => chip("bwhat", v, l, build.what === v)).join("")}</div></div>
@@ -456,7 +471,7 @@ const V = {
   },
   progress() {
     const tried = ALLQ.filter(seen), att = sum(tried, q => S.q[q.id][2]), ok = sum(tried, q => S.q[q.id][3]), sel = (k, l) => `<div><label class="l" for="${k}">${l}</label><select class="field" id="${k}">${DATES[k].map(d => `<option value="${d}" ${S.pref[k] === d ? "selected" : ""}>${fmt(dayOf(d), { weekday: "short", day: "numeric", month: "short" })}</option>`).join("")}</select></div>`;
-    return head("Progress") + `<div class="col"><section class="card"><div class="count" style="margin:0"><div><span class="muted">Questions tried</span><b>${tried.length}</b><span class="muted">of ${ALLQ.length}</span></div><div><span class="muted">Right</span><b>${att ? pc(ok, att) + "%" : "–"}</b><span class="muted">of ${pl(att, "attempt")}</span></div><div><span class="muted">Secure</span><b>${ALLQ.filter(q => val(q) === 1).length}</b><span class="muted">right at least twice running</span></div><div><span class="muted">Flashcards</span><b>${ALLR.filter(r => S.r[r.id]).length}</b><span class="muted">of ${ALLR.length} tried, ${ALLR.filter(r => S.r[r.id]?.[5]).length} right last time</span></div></div></section>
+    return head("Progress") + `<div class="col"><section class="card"><div class="count" style="margin:0"><div><span class="muted">Questions tried</span><b>${tried.length}</b><span class="muted">of ${ALLQ.length}</span></div><div><span class="muted">Right</span><b>${att ? pc(ok, att) + "%" : "–"}</b><span class="muted">of ${pl(att, "attempt")}</span></div><div><span class="muted">Secure</span><b>${ALLQ.filter(q => val(q) === 1).length + ALLR.filter(r => valR(r) === 1).length}</b><span class="muted">right at least twice running</span></div><div><span class="muted">Flashcards</span><b>${ALLR.filter(r => S.r[r.id]).length}</b><span class="muted">of ${ALLR.length} tried, ${ALLR.filter(r => S.r[r.id]?.[5]).length} right last time</span></div></div></section>
     <div class="grid"><section class="card"><h2>By subject</h2>${[1, 2].map(f => `<h3 style="margin:14px 0 2px">FLK${f}</h3>` + SUBS.filter(s => s.flk === f).map(progRow).join("")).join("")}</section>
     <div class="col"><section class="card"><h2>Weak topics</h2>${weakTopics().slice(0, 10).map(topicRow).join("") || `<p class="muted" style="margin-top:8px">None yet.</p>`}</section>
     ${S.mocks.length ? `<section class="card"><h2>Past mocks</h2>${mockRows()}</section>` : ""}
@@ -485,15 +500,16 @@ const V = {
 };
 const foot0 = `<p class="foot">The notes and questions state the law of England and Wales as at 11 September 2026, the cut-off for the January 2027 sitting. They were written for this app by Claude, not by the SRA, and no lawyer has checked them. If something looks wrong or surprising, check it against your course materials.</p>`;
 const LBL = ["Not yet", "Shaky", "Confident"], CLS = ["bad", "warn", "ok"];
-const topicRow = t => { const r = rate(t), n = t.qs.filter(seen).length; return row("go", "topic-" + t.id, t.name, (view === "subject" ? "" : esc(t.sub.name) + " · ") + `${n} of ${t.qs.length} questions tried`, r === undefined ? "" : `<span class="tag ${CLS[r]}">${LBL[r]}</span>`); };
-const progRow = s => `<button class="prog" data-a="go" data-v="subject-${s.id}"><span>${esc(s.name)}</span>${bar(progress(s.qs))}<span class="num">${progress(s.qs)}%</span></button>`;
+const cardsDue = () => { const n = typedPool("due@").length; return row("recall", "due@", "Flashcards due", "Cards timed to come back today", n + " due", !n); };
+const topicRow = t => { const r = rate(t), n = t.qs.filter(seen).length; return row("go", "topic-" + t.id, t.name, (view === "subject" ? "" : esc(t.sub.name) + " · ") + `${progress(t)}% secure · tried ${n} of ${t.qs.length} questions, ${t.rc.filter(triedR).length} of ${t.rc.length} flashcards`, r === undefined ? "" : `<span class="tag ${CLS[r]}">${LBL[r]}</span>`); };
+const progRow = s => `<button class="prog" data-a="go" data-v="subject-${s.id}"><span>${esc(s.name)}</span>${bar(progress(s))}<span class="num">${progress(s)}%</span></button>`;
 const mockRows = () => S.mocks.map((m, i) => row("oldmock", i, `Session ${m.ses}${m.n < 85 ? ", half length" : ""}`, fmt(day(new Date(m.at * 1000)), { day: "numeric", month: "long" }) + ` · ${m.right} of ${m.n}`, pc(m.right, m.n) + "%")).reverse().join("");
 const options = (q, a, shown) => `<div class="opts">${perm(q.id).map((o, k) => { const c = shown ? o === 0 ? "ok" : o === a ? "bad" : "" : ""; return `<button class="opt ${c}" data-a="pick" data-v="${o}" ${shown ? "disabled" : `aria-pressed="${a === o}"`}><span class="k">${"ABCDE"[k]}</span><span class="o">${q.o[o]}</span>${c ? `<em>${o === 0 ? (a === 0 ? "Right" : "Answer") : "Your pick"}</em>` : ""}</button>`; }).join("")}</div>`;
 const why = q => `<div class="why"><p>${q.x}</p><p><button data-a="peek" data-v="${q.t.id}" style="color:var(--accent);text-decoration:underline;min-height:44px">Read the notes on ${q.t.name}</button></p></div>`;
 const reviewList = (ids, label) => ids.length ? `<section class="card"><h2>${label}</h2>${ids.map(id => { const q = Q[id], a = cur.ans[id]; return `<details style="border-top:1px solid var(--line);padding:4px 0"><summary style="cursor:pointer;padding:12px 0;min-height:44px"><span class="tag ${a === 0 ? "ok" : a === undefined ? "" : "bad"}">${a === 0 ? "Right" : a === undefined ? "No answer" : "Wrong"}</span>${cur.flags?.[id] ? ' <span class="tag warn">Flagged</span>' : ""} ${q.s}</summary>${options(q, a, true)}${why(q)}${flagBox(id)}</details>`; }).join("")}</section>` : "";
 function result() {
   const ids = cur.ids.filter(id => id in cur.ans), rec = cur.mode === "recall", ok = ids.filter(id => rec ? cur.ans[id] : cur.ans[id] === 0), bad = ids.filter(id => !ok.includes(id)), secs = sum(ids, id => cur.time?.[id] || 0) / (ids.length || 1);
-  return head(`${ok.length} of ${ids.length} right`, esc(cur.title) + (rec ? "" : ` · ${Math.round(secs)} seconds a question on average (the exam allows about 108)`)) + `<div class="col quiz"><div class="acts">${bad.length ? `<button class="btn p" data-a="redo">Go again on the ${bad.length} you missed</button>` : ""}<button class="btn ${bad.length ? "" : "p"}" data-a="${rec ? "recall" : "go"}" data-v="${rec ? cur.sub : "home"}">${rec ? (typedPool(cur.sub).length > 15 ? "Another 15" : "Go again on all of them") : "Home"}</button></div>
+  return head(`${ok.length} of ${ids.length} right`, esc(cur.title) + (rec ? "" : ` · ${Math.round(secs)} seconds a question on average (the exam allows about 108)`)) + `<div class="col quiz"><div class="acts">${bad.length ? `<button class="btn p" data-a="redo">Go again on the ${bad.length} you missed</button>` : ""}<button class="btn ${bad.length ? "" : "p"}" data-a="${rec ? "recall" : "go"}" data-v="${rec ? cur.sub : "home"}">${rec ? (typedPool(cur.sub).length > deckSize(cur.sub) ? "Another 15" : "Go again on all of them") : "Home"}</button></div>
   ${rec ? (bad.length ? `<section class="card"><h2>To learn</h2>${bad.map(id => `<p style="padding:12px 0;border-top:1px solid var(--line)"><b>${RC[id].q}</b><br><b>${esc(RC[id].a[0])}.</b> ${note(RC[id])}</p>`).join("")}</section>` : "") : reviewList(bad, "Missed") + reviewList(ok, "Right")}</div>`;
 }
 function bySub(by) { return Object.entries(by).map(([s, [r, n]]) => `<div class="prog"><span>${esc(SUB[s].name)}</span>${bar(pc(r, n))}<span class="num">${r}/${n}</span></div>`).join(""); }
@@ -527,7 +543,7 @@ const points1 = (r, v) => {
     if (a === "yes" || a === "no") return w[0] === a && w.length < 25;
     if (r.n || /\d/.test(a) || a.length < 4 || !(" " + n + " ").includes(" " + a + " ")) return false;
     const rest = (" " + n + " ").replace(" " + a + " ", " ").trim().split(" ");
-    return rest.length <= 5 && !rest.some(z => /^(not|no|never|or|and|nor|isnt|arent|dont|doesnt|cant|neither|without|unless|non|involuntary)$/.test(z));
+    return rest.length <= 5 && !rest.some(z => /^(not|no|never|or|and|nor|isnt|arent|dont|doesnt|cant|neither|without|unless|non|involuntary|fully)$/.test(z));
   });
 };
 const buildPool = () => ALLQ.filter(q => (!build.subs.length || build.subs.includes(q.t.sub.id)) && (build.what === "all" || build.what === "new" && !seen(q) || build.what === "missed" && missed(q) || build.what === "ethics" && (q.e || ["ls-sra", "ls-conduct"].includes(q.t.id))));
@@ -536,10 +552,10 @@ function rail() {
   $("#tabs").innerHTML = [["home", "Home"], ["practise", "Practise"], ["cards", "Flashcards"], ["mock", "Mocks"], ["progress", "Progress"]].map(([v, l]) => `<button data-a="go" data-v="${v}" ${view === v ? 'aria-current="page"' : ""}>${l}</button>`).join("");
   const on = view === "subject" ? arg : view === "topic" ? T[arg]?.sub.id : "";
   const y = $("#rlist").scrollTop;
-  $("#rlist").innerHTML = [1, 2].map(f => `<h3>FLK${f}</h3>` + SUBS.filter(s => s.flk === f).map(s => `<button data-a="go" data-v="subject-${s.id}" ${on === s.id ? 'aria-current="page"' : ""}><span>${esc(s.name)}</span><span class="ring" style="--p:${progress(s.qs)}" role="img" aria-label="${progress(s.qs)}% secure"></span></button>`).join("")).join("");
+  $("#rlist").innerHTML = [1, 2].map(f => `<h3>FLK${f}</h3>` + SUBS.filter(s => s.flk === f).map(s => `<button data-a="go" data-v="subject-${s.id}" ${on === s.id ? 'aria-current="page"' : ""}><span>${esc(s.name)}</span><span class="ring" style="--p:${progress(s)}" role="img" aria-label="${progress(s)}% secure"></span></button>`).join("")).join("");
   $("#rlist").scrollTop = y; foot();
 }
-function foot() { const p = progress(ALLQ); $("#rfoot").innerHTML = `<div class="split" style="margin-bottom:6px"><span>Overall</span><span class="num">${p}%</span></div>${bar(p)}<p class="muted sm" style="margin-top:8px">${sync}</p>`; }
+function foot() { const p = overall(); $("#rfoot").innerHTML = `<div class="split" style="margin-bottom:6px"><span>Overall</span><span class="num">${p}%</span></div>${bar(p)}<p class="muted sm" style="margin-top:8px">${sync}</p>`; }
 function draw(top) {
   main.innerHTML = V[view] ? V[view]() : V.home();
   if (top) { scrollTo(0, 0); }

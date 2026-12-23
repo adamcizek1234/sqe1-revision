@@ -1,6 +1,6 @@
 # SQE1 Revision
 
-A free Mac app for revising SQE1: short notes on every FLK1 and FLK2 subject, 601 practice questions with explanations, 457 flashcards with typed answers and hints, your own flashcards, and timed mock sessions.
+A free Mac app for revising SQE1: short notes on every FLK1 and FLK2 subject, 601 practice questions with explanations, 1,790 flashcards with typed answers and hints, your own flashcards, and timed mock sessions.
 
 ## Install
 

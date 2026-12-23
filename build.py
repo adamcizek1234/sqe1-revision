@@ -129,17 +129,26 @@ for s in subs:
         r["n"] = int(bool(re.match(r"[£\d]|over 50", r["a"][0]))); r["h"] = HINTS.pop(r["id"][-6:], "")
         if not r["h"]: bad.append("no hint: " + r["q"])
 if HINTS: bad.append(f"unused hints: {HINTS}")
-for l in open("more/facts.txt", encoding="utf-8"):
-    l = l.strip()
-    if l.startswith("## "): tid = l[3:]; continue
-    if not l: continue
-    qa, x, h = l.rsplit(" | ", 2); p, a = qa.split(" = ", 1)
-    SUBOF[tid]["rc"].append(dict(id=mk(SUBOF[tid]["id"] + "-f", p), t=tid, n=0, q=md(p), a=[y.strip() for y in a.split(" / ")], x=md(x), h=md(h)))
+seen = {}
+for f in ["more/facts.txt"] + sorted(glob.glob("more/cards-*.txt")):
+    for l in open(f, encoding="utf-8"):
+        l = l.strip()
+        if l.startswith("## "): tid = l[3:]; continue
+        if not l: continue
+        if l.count(" | ") != 2 or " = " not in l: bad.append(f"bad card in {f}: {l[:80]}"); continue
+        qa, x, h = l.split(" | "); p, a = qa.split(" = ", 1); a = [y.strip() for y in a.split(" / ")]
+        if f != "more/facts.txt" and (not p.endswith("?") or re.match(r"(Is|Are|Does|Do|Did|Can|Could|Must|Will|Would|Has|Have|Should|May|Was|Were) ", p)): bad.append("not a fact question: " + p)
+        SUBOF[tid]["rc"].append(dict(id=mk(SUBOF[tid]["id"] + "-f", p), t=tid, n=int(bool(re.match(r"[£\d]", a[0]))), q=md(p), a=a, x=md(x), h=md(h), _new=f != "more/facts.txt"))
+MIN = 20
+for s in subs:
+    for t in s["topics"]:
+        if (k := sum(r["t"] == t["id"] for r in s["rc"])) < MIN: (bad if "-w" not in sys.argv else []).append(f"only {k} flashcards: {t['id']}")
 for s in subs:
     for r in s["rc"]:
+        new = r.pop("_new", False)
         for y in r["a"]:
             if len(y) > 3 and re.search(r"\b" + re.escape(y.lower()) + r"\b", re.sub("<.*?>", "", r["h"]).lower()): bad.append(f"hint gives the answer: {r['q']} / {y}")
-            if len(y) > 3 and re.search(r"\b" + re.escape(y.lower()) + r"\b", re.sub("<.*?>", "", r["q"]).lower()): print("  answer in question:", r["q"], "/", y)
+            if new and len(y) > 3 and re.search(r"\b" + re.escape(y.lower()) + r"\b", re.sub("<.*?>", "", r["q"]).lower()): bad.append(f"answer in question: {r['q']} / {y}")
 if left := (set(DEFS) | DROP) - used: bad.append(f"unused: {left}")
 if "-e" in sys.argv: print(*echo, sep="\n")
 if bad: sys.exit("\n".join(bad))
